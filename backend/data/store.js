@@ -1,0 +1,311 @@
+// Resilient shared data store for PakVista API (used when MongoDB is offline)
+const store = {
+  packages: [
+    {
+      id: "hunza-attabad-lake",
+      tag: "Best Seller",
+      category: "Family Holidays",
+      title: "Hunza & Attabad Lake Grand Tour",
+      location: "Gilgit-Baltistan",
+      duration: "5 Days / 4 Nights",
+      price: 48000,
+      priceLabel: "PKR 48,000",
+      rating: 4.9,
+      reviews: 128,
+      image:
+        "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["Luxury Hotel", "4x4 Jeep", "Guided Tour"],
+      overview:
+        "Journey along the legendary Karakoram Highway into the heart of Hunza Valley and Attabad Lake.",
+      itinerary: [
+        { day: "Day 01", title: "Departure from Islamabad", description: "Luxury AC transport via Hazara Motorway." },
+      ],
+    },
+    {
+      id: "skardu-shangrila-deosai",
+      tag: "Top Rated",
+      category: "Adventure & Camping",
+      title: "Skardu, Shangrila & Deosai Plains",
+      location: "Baltistan",
+      duration: "6 Days / 5 Nights",
+      price: 62000,
+      priceLabel: "PKR 62,000",
+      rating: 4.9,
+      reviews: 94,
+      image:
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["Resort Stay", "Breakfast", "Local Guide"],
+      overview:
+        "Discover Baltistan's surreal lakes, Sarfaranga Cold Desert, and Deosai National Park.",
+      itinerary: [
+        { day: "Day 01", title: "Islamabad to Chilas", description: "Scenic drive through Kaghan Valley." },
+      ],
+    },
+    {
+      id: "fairy-meadows-nanga-parbat",
+      tag: "Adventure",
+      category: "Mountain Treks",
+      title: "Fairy Meadows & Nanga Parbat Base",
+      location: "Diamer, GB",
+      duration: "4 Days / 3 Nights",
+      price: 39500,
+      priceLabel: "PKR 39,500",
+      rating: 4.8,
+      reviews: 76,
+      image:
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["Wooden Huts", "Jeep Ride", "Bonfire Night"],
+      overview:
+        "Wake up in cozy pinewood cabins directly facing the towering 8,126m snow wall of Nanga Parbat.",
+      itinerary: [
+        { day: "Day 01", title: "Islamabad to Raikot Bridge", description: "Road journey via Kaghan Valley." },
+      ],
+    },
+    {
+      id: "swat-malam-jabba-kalam",
+      tag: "Family Favorite",
+      category: "Family Holidays",
+      title: "Swat, Malam Jabba & Kalam Valley",
+      location: "Khyber Pakhtunkhwa",
+      duration: "4 Days / 3 Nights",
+      price: 32000,
+      priceLabel: "PKR 32,000",
+      rating: 4.8,
+      reviews: 112,
+      image:
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["AC Transport", "3-Star Hotel", "Mahodand Lake"],
+      overview:
+        "Lush cedar forests, Malam Jabba ski resort, and crystal-clear Mahodand Lake.",
+      itinerary: [
+        { day: "Day 01", title: "Islamabad to Mingora", description: "Smooth drive via Swat Motorway." },
+      ],
+    },
+    {
+      id: "neelum-valley-arang-kel",
+      tag: "Honeymoon",
+      category: "Honeymoon Escapes",
+      title: "Neelum Valley & Arang Kel Escape",
+      location: "Azad Kashmir",
+      duration: "4 Days / 3 Nights",
+      price: 36000,
+      priceLabel: "PKR 36,000",
+      rating: 4.9,
+      reviews: 89,
+      image:
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["Riverfront View", "Chairlift Pass", "Private Car"],
+      overview:
+        "A romantic escape into emerald-green Azad Kashmir and hilltop Arang Kel.",
+      itinerary: [
+        { day: "Day 01", title: "Islamabad to Keran", description: "Drive past Dhani Waterfall to Keran." },
+      ],
+    },
+    {
+      id: "naran-kaghan-saif-ul-malook",
+      tag: "Weekend Trip",
+      category: "4x4 Road Trips",
+      title: "Naran, Kaghan & Saif-ul-Malook",
+      location: "Mansehra, KPK",
+      duration: "3 Days / 2 Nights",
+      price: 24500,
+      priceLabel: "PKR 24,500",
+      rating: 4.7,
+      reviews: 145,
+      image:
+        "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=75&fm=webp",
+      highlights: ["Lake Jeep", "Babusar Top", "Meals Included"],
+      overview:
+        "The ultimate northern weekend escape to Lake Saif-ul-Malook and Babusar Top.",
+      itinerary: [
+        { day: "Day 01", title: "Islamabad to Naran", description: "Morning departure with tea stop at Kiwai." },
+      ],
+    },
+  ],
+  bookings: [
+    {
+      id: "PV-1042",
+      traveler: "Ayesha Khan",
+      email: "ayesha.khan@example.com",
+      phone: "+92 300 4412890",
+      packageId: "hunza-attabad-lake",
+      packageName: "Hunza & Attabad Lake Grand Tour",
+      date: "2026-12-18",
+      pickupTime: "06:00 AM — Islamabad (F-7)",
+      guests: 4,
+      pricePerPerson: 48000,
+      amount: 192000,
+      status: "Confirmed",
+      createdAt: "2026-12-10T09:15:00Z",
+    },
+    {
+      id: "PV-1043",
+      traveler: "Hamza Tariq",
+      email: "hamza.tariq@example.com",
+      phone: "+92 321 8890123",
+      packageId: "skardu-shangrila-deosai",
+      packageName: "Skardu, Shangrila & Deosai Plains",
+      date: "2026-12-22",
+      pickupTime: "06:00 AM — Islamabad (F-7)",
+      guests: 2,
+      pricePerPerson: 62000,
+      amount: 124000,
+      status: "Pending",
+      createdAt: "2026-12-11T14:20:00Z",
+    },
+    {
+      id: "PV-1044",
+      traveler: "Zainab & Bilal",
+      email: "zainab.bilal@example.com",
+      phone: "+92 333 5510921",
+      packageId: "neelum-valley-arang-kel",
+      packageName: "Neelum Valley & Arang Kel Escape",
+      date: "2026-12-10",
+      pickupTime: "08:00 AM — Rawalpindi",
+      guests: 2,
+      pricePerPerson: 36000,
+      amount: 72000,
+      status: "Completed",
+      createdAt: "2026-12-02T11:05:00Z",
+    },
+    {
+      id: "PV-1045",
+      traveler: "Saad Mahmood",
+      email: "saad.m@example.com",
+      phone: "+92 345 2290411",
+      packageId: "fairy-meadows-nanga-parbat",
+      packageName: "Fairy Meadows & Nanga Parbat Base",
+      date: "2026-12-27",
+      pickupTime: "10:00 PM — Lahore Overnight",
+      guests: 5,
+      pricePerPerson: 39500,
+      amount: 197500,
+      status: "Confirmed",
+      createdAt: "2026-12-12T16:40:00Z",
+    },
+  ],
+  inquiries: [
+    {
+      id: "INQ-201",
+      name: "Usman Farooq",
+      email: "usman@example.com",
+      phone: "+92 300 7788991",
+      tripType: "Family Holiday",
+      destination: "Hunza & Attabad Lake",
+      message: "Looking for a 6-day private Prado tour for 5 family members in April.",
+      status: "Open",
+      createdAt: "2026-12-13T10:30:00Z",
+    },
+    {
+      id: "INQ-202",
+      name: "Sana & Ali",
+      email: "sana.ali@example.com",
+      phone: "+92 322 5544332",
+      tripType: "Honeymoon",
+      destination: "Neelum Valley & Arang Kel",
+      message: "Can we upgrade to a private riverfront chalet with candlelight dinner?",
+      status: "Resolved",
+      createdAt: "2026-12-12T18:10:00Z",
+    },
+  ],
+  monthlyMetrics: [
+    { month: "Jul", revenue: 420000, bookings: 9 },
+    { month: "Aug", revenue: 615000, bookings: 14 },
+    { month: "Sep", revenue: 540000, bookings: 11 },
+    { month: "Oct", revenue: 780000, bookings: 18 },
+    { month: "Nov", revenue: 690000, bookings: 15 },
+    { month: "Dec", revenue: 885500, bookings: 21 },
+  ],
+  reviews: [
+    {
+      id: "REV-301",
+      name: "Ayesha Khan",
+      city: "Islamabad",
+      trip: "Hunza & Attabad Lake Grand Tour",
+      rating: 5,
+      comment:
+        "Everything from the hotel view in Karimabad to our guide's knowledge was spotless. Easily the smoothest family trip we have ever taken.",
+      status: "Approved",
+      createdAt: "2026-12-08T10:00:00Z",
+    },
+    {
+      id: "REV-302",
+      name: "Hamza Tariq",
+      city: "Lahore",
+      trip: "Skardu, Shangrila & Deosai Plains",
+      rating: 5,
+      comment:
+        "Transparent pricing and zero hassle. Watching sunrise at Shangrila and crossing Deosai in a comfortable 4x4 was unforgettable.",
+      status: "Approved",
+      createdAt: "2026-12-09T14:30:00Z",
+    },
+    {
+      id: "REV-303",
+      name: "Zainab & Bilal",
+      city: "Karachi",
+      trip: "Neelum Valley & Arang Kel Escape",
+      rating: 5,
+      comment:
+        "We booked our honeymoon package through PakVista. Private transport, cozy riverfront resort, and super responsive support throughout.",
+      status: "Approved",
+      createdAt: "2026-12-10T18:45:00Z",
+    },
+    {
+      id: "REV-304",
+      name: "Usman Farooq",
+      city: "Rawalpindi",
+      trip: "Fairy Meadows & Nanga Parbat Base",
+      rating: 5,
+      comment:
+        "The wooden huts facing Nanga Parbat and the bonfire night under the stars were magical. Waiting for approval to share with everyone!",
+      status: "Pending",
+      createdAt: "2026-12-14T11:20:00Z",
+    },
+  ],
+  blogs: [
+    {
+      id: "hunza-autumn-travel-guide",
+      title: "The Ultimate Hunza Valley Autumn Travel Guide",
+      category: "Travel Guides",
+      author: "Salman Karim",
+      readTime: "5 min read",
+      date: "Dec 12, 2026",
+      image:
+        "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=75&fm=webp",
+      excerpt:
+        "When golden poplars meet snow-dusted Karakoram peaks — everything you need to know about visiting Hunza between October and November.",
+      content:
+        "## Why Autumn in Hunza is Unmatched\nEvery October, the valleys of Karimabad, Altit, and Passu transform into a living canvas of gold, amber, and crimson. The summer crowds thin out, skies turn crystal clear, and Rakaposhi glows at sunrise.\n\n## Top Spots Not to Miss\n- **Eagle's Nest (Duikar):** Best panoramic sunset over Ultar Sar and Ladyfinger Peak.\n- **Attabad Lake:** Calm turquoise waters framed by golden cliffs.\n- **Baltit & Altit Forts:** 700-year-old royal heritage surrounded by apricot orchards.\n\n> Tip: Pack thermal layers for evenings — temperatures drop near freezing after sunset even on sunny days.",
+    },
+    {
+      id: "skardu-deosai-packing-checklist",
+      title: "Essential Packing List for Skardu & Deosai Plains",
+      category: "Packing Tips",
+      author: "Tariq Balti",
+      readTime: "4 min read",
+      date: "Dec 08, 2026",
+      image:
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75&fm=webp",
+      excerpt:
+        "Crossing the 4,114m Land of Giants requires smart layering. Here is our mountain guide's exact checklist for comfort and safety.",
+      content:
+        "## Mastering High-Altitude Layering\nDeosai National Park sits above 4,000 meters where sunshine can turn into crisp mountain wind within minutes.\n\n## Must-Pack Essentials\n- Breathable base layer + warm fleece mid-layer\n- Windproof outer jacket for Sheosar Lake\n- UV-400 sunglasses and SPF 50 sunscreen\n- Comfortable waterproof trekking shoes\n- Reusable water bottle and power bank",
+    },
+    {
+      id: "swat-vs-neelum-honeymoon",
+      title: "Swat Valley vs Neelum Valley: Which Fits Your Escape?",
+      category: "Destinations",
+      author: "Hira Mansoor",
+      readTime: "6 min read",
+      date: "Dec 03, 2026",
+      image:
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=75&fm=webp",
+      excerpt:
+        "Comparing emerald rivers, boutique resorts, and drive times to help couples and families pick their ideal northern retreat.",
+      content:
+        "## Comparing Two Lush Paradises\nBoth Swat and Neelum Valley offer dramatic green mountains, rushing rivers, and unforgettable hospitality — yet each has its own rhythm.\n\n## Choose Swat & Kalam If:\n- You prefer smooth motorway access and family-friendly ski resorts like Malam Jabba.\n- You want easy 4x4 excursions to Mahodand Lake.\n\n## Choose Neelum Valley If:\n- You dream of quiet riverfront chalets in Keran and hilltop meadows at Arang Kel.\n- You are planning an intimate honeymoon escape.",
+    },
+  ],
+};
+
+module.exports = store;
