@@ -1,0 +1,52 @@
+const Package = require("../models/packageModel");
+const Booking = require("../models/bookingModel");
+const Inquiry = require("../models/inquiryModel");
+const Review = require("../models/reviewModel");
+const Blog = require("../models/blogModel");
+const store = require("../data/store");
+
+const seedDB = async () => {
+  try {
+    const [pkgCount, bookingCount, inquiryCount, reviewCount, blogCount] =
+      await Promise.all([
+        Package.countDocuments(),
+        Booking.countDocuments(),
+        Inquiry.countDocuments(),
+        Review.countDocuments(),
+        Blog.countDocuments(),
+      ]);
+
+    const seeded = [];
+
+    if (pkgCount === 0 && store.packages.length > 0) {
+      await Package.insertMany(store.packages);
+      seeded.push(`packages(${store.packages.length})`);
+    }
+    if (bookingCount === 0 && store.bookings.length > 0) {
+      await Booking.insertMany(store.bookings);
+      seeded.push(`bookings(${store.bookings.length})`);
+    }
+    if (inquiryCount === 0 && store.inquiries.length > 0) {
+      await Inquiry.insertMany(store.inquiries);
+      seeded.push(`inquiries(${store.inquiries.length})`);
+    }
+    if (reviewCount === 0 && store.reviews.length > 0) {
+      await Review.insertMany(store.reviews);
+      seeded.push(`reviews(${store.reviews.length})`);
+    }
+    if (blogCount === 0 && store.blogs.length > 0) {
+      await Blog.insertMany(store.blogs);
+      seeded.push(`blogs(${store.blogs.length})`);
+    }
+
+    if (seeded.length > 0) {
+      console.log(`Seeded MongoDB Atlas collections: ${seeded.join(", ")}`);
+    } else {
+      console.log("MongoDB Atlas collections already populated.");
+    }
+  } catch (error) {
+    console.error(`MongoDB seed error: ${error.message}`);
+  }
+};
+
+module.exports = seedDB;

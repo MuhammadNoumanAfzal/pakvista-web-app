@@ -52,7 +52,7 @@ function BlogDetail() {
   const [post, setPost] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/blogs")
+    fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000/api")}/blogs`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         const found = Array.isArray(data) ? data.find((b) => b.id === id) : null;

@@ -26,7 +26,7 @@ import AdminBookingDetail from "../components/admin/AdminBookingDetail";
 import AdminBlogEditor from "../components/admin/AdminBlogEditor";
 import ConfirmModal from "../components/admin/ConfirmModal";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api");
 
 const statusBadge = {
   Confirmed: "bg-emerald-50 text-emerald-700 border-emerald-200",

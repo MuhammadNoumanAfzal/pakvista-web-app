@@ -1,193 +1,262 @@
 const express = require("express");
+const Package = require("../models/packageModel");
+const Booking = require("../models/bookingModel");
+const Inquiry = require("../models/inquiryModel");
+const Review = require("../models/reviewModel");
+const Blog = require("../models/blogModel");
 const store = require("../data/store");
 
 const router = express.Router();
 
 // Bookings endpoints
-router.get("/bookings", (req, res) => {
-  res.status(200).json(store.bookings);
+router.get("/bookings", async (req, res) => {
+  try {
+    const bookings = await Booking.find().sort({ createdAt: -1 }).lean();
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
-router.post("/bookings", (req, res) => {
-  const body = req.body || {};
-  const nextNum = 1046 + store.bookings.length;
-  const booking = {
-    id: `PV-${nextNum}`,
-    traveler: body.fullName || body.traveler || "Guest Traveler",
-    email: body.email || "",
-    phone: body.phone || "",
-    packageId: body.packageId || "",
-    packageName: body.packageName || "Custom Pakistan Tour",
-    date: body.travelDate || body.date || new Date().toISOString().slice(0, 10),
-    pickupTime: body.pickupTime || "06:00 AM — Islamabad (F-7)",
-    guests: Number(body.guests) || 2,
-    pricePerPerson: Number(body.pricePerPerson) || 0,
-    amount: Number(body.amount) || 0,
-    status: "Pending",
-    createdAt: new Date().toISOString(),
-  };
-  store.bookings.unshift(booking);
-  res.status(201).json(booking);
+router.post("/bookings", async (req, res) => {
+  try {
+    const body = req.body || {};
+    const count = await Booking.countDocuments();
+    const booking = await Booking.create({
+      id: body.id || `PV-${1046 + count}-${Date.now().toString().slice(-3)}`,
+      traveler: body.fullName || body.traveler || "Guest Traveler",
+      email: body.email || "",
+      phone: body.phone || "",
+      packageId: body.packageId || "",
+      packageName: body.packageName || "Custom Pakistan Tour",
+      date: body.travelDate || body.date || new Date().toISOString().slice(0, 10),
+      pickupTime: body.pickupTime || "06:00 AM — Islamabad (F-7)",
+      guests: Number(body.guests) || 2,
+      pricePerPerson: Number(body.pricePerPerson) || 0,
+      amount: Number(body.amount) || 0,
+      status: "Pending",
+    });
+    res.status(201).json(booking);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.patch("/bookings/:id", (req, res) => {
-  const { id } = req.params;
-  const idx = store.bookings.findIndex((b) => b.id === id);
-  if (idx === -1) return res.status(404).json({ message: "Booking not found" });
-  store.bookings[idx] = { ...store.bookings[idx], ...req.body };
-  res.status(200).json(store.bookings[idx]);
+router.patch("/bookings/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updated = await Booking.findOneAndUpdate({ id }, req.body, { new: true });
+    if (!updated) return res.status(404).json({ message: "Booking not found" });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
 // Inquiries endpoints
-router.get("/inquiries", (req, res) => {
-  res.status(200).json(store.inquiries);
+router.get("/inquiries", async (req, res) => {
+  try {
+    const inquiries = await Inquiry.find().sort({ createdAt: -1 }).lean();
+    res.status(200).json(inquiries);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
-router.post("/inquiries", (req, res) => {
-  const body = req.body || {};
-  const inquiry = {
-    id: `INQ-${203 + store.inquiries.length}`,
-    name: body.name || "Traveler",
-    email: body.email || "",
-    phone: body.phone || "",
-    tripType: body.tripType || "Family Holiday",
-    destination: body.destination || "Hunza & Attabad Lake",
-    message: body.message || "",
-    status: "Open",
-    createdAt: new Date().toISOString(),
-  };
-  store.inquiries.unshift(inquiry);
-  res.status(201).json(inquiry);
+router.post("/inquiries", async (req, res) => {
+  try {
+    const body = req.body || {};
+    const count = await Inquiry.countDocuments();
+    const inquiry = await Inquiry.create({
+      id: body.id || `INQ-${203 + count}-${Date.now().toString().slice(-3)}`,
+      name: body.name || "Traveler",
+      email: body.email || "",
+      phone: body.phone || "",
+      tripType: body.tripType || "Family Holiday",
+      destination: body.destination || "Hunza & Attabad Lake",
+      message: body.message || "",
+      status: "Open",
+    });
+    res.status(201).json(inquiry);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.patch("/inquiries/:id", (req, res) => {
-  const { id } = req.params;
-  const idx = store.inquiries.findIndex((i) => i.id === id);
-  if (idx === -1) return res.status(404).json({ message: "Inquiry not found" });
-  store.inquiries[idx] = { ...store.inquiries[idx], ...req.body };
-  res.status(200).json(store.inquiries[idx]);
+router.patch("/inquiries/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updated = await Inquiry.findOneAndUpdate({ id }, req.body, { new: true });
+    if (!updated) return res.status(404).json({ message: "Inquiry not found" });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.delete("/inquiries/:id", (req, res) => {
-  const { id } = req.params;
-  store.inquiries = store.inquiries.filter((i) => i.id !== id);
-  res.status(200).json({ message: "Inquiry deleted", id });
+router.delete("/inquiries/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const deleted = await Inquiry.findOneAndDelete({ id });
+    if (!deleted) return res.status(404).json({ message: "Inquiry not found" });
+    res.status(200).json({ message: "Inquiry deleted", id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 // Reviews endpoints (public approved + admin moderation)
-router.get("/reviews", (req, res) => {
-  const { status } = req.query;
-  if (status) {
-    return res
-      .status(200)
-      .json(store.reviews.filter((r) => r.status.toLowerCase() === status.toLowerCase()));
+router.get("/reviews", async (req, res) => {
+  try {
+    const { status } = req.query;
+    const filter = status ? { status: new RegExp(`^${status}$`, "i") } : {};
+    const reviews = await Review.find(filter).sort({ createdAt: -1 }).lean();
+    res.status(200).json(reviews);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
-  res.status(200).json(store.reviews);
 });
 
-router.post("/reviews", (req, res) => {
-  const body = req.body || {};
-  const review = {
-    id: `REV-${305 + store.reviews.length}`,
-    name: body.name || "Traveler",
-    city: body.city || "Pakistan",
-    trip: body.trip || "Hunza & Attabad Lake Grand Tour",
-    rating: Math.min(5, Math.max(1, Number(body.rating) || 5)),
-    comment: body.comment || "",
-    status: "Pending",
-    createdAt: new Date().toISOString(),
-  };
-  store.reviews.unshift(review);
-  res.status(201).json(review);
+router.post("/reviews", async (req, res) => {
+  try {
+    const body = req.body || {};
+    const count = await Review.countDocuments();
+    const review = await Review.create({
+      id: body.id || `REV-${305 + count}-${Date.now().toString().slice(-3)}`,
+      name: body.name || "Traveler",
+      city: body.city || "Pakistan",
+      trip: body.trip || "Hunza & Attabad Lake Grand Tour",
+      rating: Math.min(5, Math.max(1, Number(body.rating) || 5)),
+      comment: body.comment || "",
+      status: "Pending",
+    });
+    res.status(201).json(review);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.patch("/reviews/:id", (req, res) => {
-  const { id } = req.params;
-  const idx = store.reviews.findIndex((r) => r.id === id);
-  if (idx === -1) return res.status(404).json({ message: "Review not found" });
-  store.reviews[idx] = { ...store.reviews[idx], ...req.body };
-  res.status(200).json(store.reviews[idx]);
+router.patch("/reviews/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updated = await Review.findOneAndUpdate({ id }, req.body, { new: true });
+    if (!updated) return res.status(404).json({ message: "Review not found" });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.delete("/reviews/:id", (req, res) => {
-  const { id } = req.params;
-  store.reviews = store.reviews.filter((r) => r.id !== id);
-  res.status(200).json({ message: "Review deleted", id });
+router.delete("/reviews/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const deleted = await Review.findOneAndDelete({ id });
+    if (!deleted) return res.status(404).json({ message: "Review not found" });
+    res.status(200).json({ message: "Review deleted", id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 // Blogs endpoints
-router.get("/blogs", (req, res) => {
-  res.status(200).json(store.blogs);
+router.get("/blogs", async (req, res) => {
+  try {
+    const blogs = await Blog.find().sort({ createdAt: -1 }).lean();
+    res.status(200).json(blogs);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
-router.post("/blogs", (req, res) => {
-  const body = req.body || {};
-  const blog = {
-    id:
-      body.id ||
-      (body.title || "post")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-") +
-        "-" +
-        Date.now().toString().slice(-4),
-    title: body.title || "Untitled Travel Story",
-    category: body.category || "Travel Guides",
-    author: body.author || "PakVista Editorial",
-    readTime: body.readTime || "4 min read",
-    date:
-      body.date ||
-      new Date().toLocaleDateString("en-US", {
-        month: "short",
-        day: "2-digit",
-        year: "numeric",
-      }),
-    image:
-      body.image ||
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85",
-    excerpt: body.excerpt || "",
-    content: body.content || "",
-  };
-  store.blogs.unshift(blog);
-  res.status(201).json(blog);
+router.post("/blogs", async (req, res) => {
+  try {
+    const body = req.body || {};
+    const blog = await Blog.create({
+      id:
+        body.id ||
+        (body.title || "post")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-") +
+          "-" +
+          Date.now().toString().slice(-4),
+      title: body.title || "Untitled Travel Story",
+      category: body.category || "Travel Guides",
+      author: body.author || "PakVista Editorial",
+      readTime: body.readTime || "4 min read",
+      date:
+        body.date ||
+        new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "2-digit",
+          year: "numeric",
+        }),
+      image:
+        body.image ||
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85",
+      excerpt: body.excerpt || "",
+      content: body.content || "",
+    });
+    res.status(201).json(blog);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.put("/blogs/:id", (req, res) => {
-  const { id } = req.params;
-  const idx = store.blogs.findIndex((b) => b.id === id);
-  if (idx === -1) return res.status(404).json({ message: "Blog not found" });
-  store.blogs[idx] = { ...store.blogs[idx], ...req.body, id };
-  res.status(200).json(store.blogs[idx]);
+router.put("/blogs/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updated = await Blog.findOneAndUpdate({ id }, { ...req.body, id }, { new: true });
+    if (!updated) return res.status(404).json({ message: "Blog not found" });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 });
 
-router.delete("/blogs/:id", (req, res) => {
-  const { id } = req.params;
-  store.blogs = store.blogs.filter((b) => b.id !== id);
-  res.status(200).json({ message: "Blog deleted", id });
+router.delete("/blogs/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const deleted = await Blog.findOneAndDelete({ id });
+    if (!deleted) return res.status(404).json({ message: "Blog not found" });
+    res.status(200).json({ message: "Blog deleted", id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 // Analytics & Revenue summary endpoint
-router.get("/analytics", (req, res) => {
-  const activeBookings = store.bookings.filter((b) => b.status !== "Cancelled");
-  const totalRevenue = activeBookings.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
-  const confirmedRevenue = store.bookings
-    .filter((b) => b.status === "Confirmed" || b.status === "Completed")
-    .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
-  const pendingRevenue = store.bookings
-    .filter((b) => b.status === "Pending")
-    .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+router.get("/analytics", async (req, res) => {
+  try {
+    const [totalPackages, bookings, openInquiries] = await Promise.all([
+      Package.countDocuments(),
+      Booking.find().lean(),
+      Inquiry.countDocuments({ status: "Open" }),
+    ]);
 
-  res.status(200).json({
-    totalPackages: store.packages.length,
-    totalBookings: store.bookings.length,
-    openInquiries: store.inquiries.filter((i) => i.status === "Open").length,
-    totalRevenue,
-    confirmedRevenue,
-    pendingRevenue,
-    avgBookingValue: activeBookings.length
-      ? Math.round(totalRevenue / activeBookings.length)
-      : 0,
-    monthlyMetrics: store.monthlyMetrics,
-  });
+    const activeBookings = bookings.filter((b) => b.status !== "Cancelled");
+    const totalRevenue = activeBookings.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+    const confirmedRevenue = bookings
+      .filter((b) => b.status === "Confirmed" || b.status === "Completed")
+      .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+    const pendingRevenue = bookings
+      .filter((b) => b.status === "Pending")
+      .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+
+    res.status(200).json({
+      totalPackages,
+      totalBookings: bookings.length,
+      openInquiries,
+      totalRevenue,
+      confirmedRevenue,
+      pendingRevenue,
+      avgBookingValue: activeBookings.length
+        ? Math.round(totalRevenue / activeBookings.length)
+        : 0,
+      monthlyMetrics: store.monthlyMetrics,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 module.exports = router;

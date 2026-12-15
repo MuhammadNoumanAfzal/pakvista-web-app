@@ -27,7 +27,7 @@ function PackageDetail() {
   const pkg = allPackages.find((item) => item.id === id) || getPackageById(id);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/packages")
+    fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000/api")}/packages`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setAllPackages(data);
@@ -89,7 +89,7 @@ function PackageDetail() {
   const handleBooking = async (e) => {
     e.preventDefault();
     try {
-      await fetch("http://localhost:5000/api/bookings", {
+      await fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000/api")}/bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
