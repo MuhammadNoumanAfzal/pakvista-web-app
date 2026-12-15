@@ -128,6 +128,13 @@ function Packages() {
     if (urlCat) setSelectedCategory(urlCat);
     if (urlQ !== null) setQuery(urlQ);
     if (urlDur) setSelectedDuration(urlDur);
+
+    if (urlCat || urlQ || urlDur) {
+      setTimeout(() => {
+        const el = document.getElementById("packages-results");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
   }, [searchParams]);
 
   useEffect(() => {
@@ -205,7 +212,7 @@ function Packages() {
           </div>
         </div>
       </section>
-      <div className="bg-white dark:bg-[#050E26] transition-colors">
+      <div id="packages-results" className="scroll-mt-24 bg-white dark:bg-[#050E26] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
           <div className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-[#0A1938]/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/70 shadow-2xl shadow-blue-950/10 space-y-4">
             <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
