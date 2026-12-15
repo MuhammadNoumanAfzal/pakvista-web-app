@@ -151,7 +151,7 @@ function PackageCategories() {
           {travelStyles.map((cat) => (
             <Link
               key={cat.name}
-              to="/packages"
+              to={`/packages?category=${encodeURIComponent(cat.name)}`}
               className="group relative snap-start shrink-0 w-[280px] sm:w-[300px] lg:w-[310px] h-96 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-blue-900/20 hover:-translate-y-2 transition-all duration-300"
             >
               <img

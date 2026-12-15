@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Clock,
   MapPin,
@@ -106,9 +106,15 @@ const guarantees = [
 ];
 
 function Packages() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [packages, setPackages] = useState(packagesData);
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => searchParams.get("category") || "All"
+  );
+  const [query, setQuery] = useState(() => searchParams.get("q") || "");
+  const [selectedDuration, setSelectedDuration] = useState(
+    () => searchParams.get("duration") || "All"
+  );
   const [sortBy, setSortBy] = useState("featured");
   const [bgIndex, setBgIndex] = useState(0);
   const [activeSeason, setActiveSeason] = useState(seasons[0]);
@@ -116,7 +122,16 @@ function Packages() {
   const [tripDays, setTripDays] = useState(5);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000/api")}/packages`)
+    const urlCat = searchParams.get("category");
+    const urlQ = searchParams.get("q");
+    const urlDur = searchParams.get("duration");
+    if (urlCat) setSelectedCategory(urlCat);
+    if (urlQ !== null) setQuery(urlQ);
+    if (urlDur) setSelectedDuration(urlDur);
+  }, [searchParams]);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/packages`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setPackages(data);
@@ -136,12 +151,21 @@ function Packages() {
 
   const filtered = packages
     .filter((pkg) => {
-      const matchesCat = selectedCategory === "All" || pkg.category === selectedCategory;
+      const matchesCat =
+        selectedCategory === "All" ||
+        (pkg.category || "").toLowerCase() === selectedCategory.toLowerCase();
       const matchesQuery =
         !query.trim() ||
         pkg.title.toLowerCase().includes(query.toLowerCase()) ||
-        pkg.location.toLowerCase().includes(query.toLowerCase());
-      return matchesCat && matchesQuery;
+        pkg.location.toLowerCase().includes(query.toLowerCase()) ||
+        (pkg.category || "").toLowerCase().includes(query.toLowerCase());
+      const matchesDuration =
+        selectedDuration === "All" ||
+        selectedDuration === "Any Duration" ||
+        (selectedDuration.startsWith("6+")
+          ? parseInt(pkg.duration, 10) >= 6
+          : (pkg.duration || "").toLowerCase().includes(selectedDuration.slice(0, 6).toLowerCase()));
+      return matchesCat && matchesQuery && matchesDuration;
     })
     .sort((a, b) => {
       if (sortBy === "price-low") return a.price - b.price;

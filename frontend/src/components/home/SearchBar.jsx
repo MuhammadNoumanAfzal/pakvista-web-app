@@ -13,12 +13,17 @@ const quickLinks = [
 function SearchBar() {
   const navigate = useNavigate();
   const [destination, setDestination] = useState("");
-  const [duration, setDuration] = useState("5 Days / 4 Nights");
+  const [duration, setDuration] = useState("Any Duration");
   const [guests, setGuests] = useState(2);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    navigate("/packages");
+    const params = new URLSearchParams();
+    if (destination.trim()) params.set("q", destination.trim());
+    if (duration && duration !== "Any Duration") params.set("duration", duration);
+    if (guests) params.set("guests", String(guests));
+    const qs = params.toString();
+    navigate(qs ? `/packages?${qs}` : "/packages");
   };
 
   return (
@@ -59,6 +64,7 @@ function SearchBar() {
                   onChange={(e) => setDuration(e.target.value)}
                   className="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-slate-50 focus:outline-none mt-0.5 cursor-pointer"
                 >
+                  <option className="text-slate-900">Any Duration</option>
                   <option className="text-slate-900">3 Days / 2 Nights</option>
                   <option className="text-slate-900">4 Days / 3 Nights</option>
                   <option className="text-slate-900">5 Days / 4 Nights</option>
