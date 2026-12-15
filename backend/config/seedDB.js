@@ -3,20 +3,34 @@ const Booking = require("../models/bookingModel");
 const Inquiry = require("../models/inquiryModel");
 const Review = require("../models/reviewModel");
 const Blog = require("../models/blogModel");
+const Admin = require("../models/adminModel");
 const store = require("../data/store");
 
 const seedDB = async () => {
   try {
-    const [pkgCount, bookingCount, inquiryCount, reviewCount, blogCount] =
+    const [pkgCount, bookingCount, inquiryCount, reviewCount, blogCount, adminCount] =
       await Promise.all([
         Package.countDocuments(),
         Booking.countDocuments(),
         Inquiry.countDocuments(),
         Review.countDocuments(),
         Blog.countDocuments(),
+        Admin.countDocuments(),
       ]);
 
     const seeded = [];
+
+    if (adminCount === 0) {
+      const { salt, passwordHash } = Admin.hashPassword(process.env.ADMIN_PASSWORD || "admin123");
+      await Admin.create({
+        email: process.env.ADMIN_EMAIL || "admin@pakvista.com",
+        passwordHash,
+        salt,
+        name: "Salman Karim",
+        role: "Super Admin",
+      });
+      seeded.push("admins(1)");
+    }
 
     if (pkgCount === 0 && store.packages.length > 0) {
       await Package.insertMany(store.packages);

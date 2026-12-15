@@ -4,34 +4,51 @@ import { Eye, EyeOff, Lock, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 import pakvistaLogo from "../../assets/pakvista-logo.jpg";
 import { useToast } from "../../context/ToastContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 function AdminLogin({ onLoginSuccess }) {
   const { showToast } = useToast();
-  const [email, setEmail] = useState("admin@pakvista.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (
-      email.trim().toLowerCase() === "admin@pakvista.com" &&
-      password === "admin123"
-    ) {
-      localStorage.setItem(
-        "pakvista_admin_auth",
-        JSON.stringify({ email, name: "Salman Karim", role: "Super Admin" })
-      );
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showToast({
+          title: "Authentication Failed",
+          message: data.message || "Invalid email or password.",
+          type: "error",
+        });
+        return;
+      }
+
+      const session = { ...data.user, token: data.token };
+      localStorage.setItem("pakvista_admin_auth", JSON.stringify(session));
       showToast({
         title: "Welcome Back!",
         message: "Signed in to PakVista Admin Dashboard.",
         type: "success",
       });
-      onLoginSuccess({ email, name: "Salman Karim", role: "Super Admin" });
-    } else {
+      onLoginSuccess(session);
+    } catch {
       showToast({
-        title: "Invalid Credentials",
-        message: "Please use admin@pakvista.com and admin123.",
+        title: "Connection Error",
+        message: "Unable to reach the authentication server.",
         type: "error",
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -108,20 +125,13 @@ function AdminLogin({ onLoginSuccess }) {
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+            disabled={loading}
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-display font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 cursor-pointer"
           >
-            Sign In to Admin
+            {loading ? "Signing In..." : "Sign In to Admin"}
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
-
-        <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-100 text-center text-xs text-emerald-800 space-y-0.5">
-          <p className="font-semibold">Demo Admin Credentials</p>
-          <p>
-            Email: <span className="font-mono font-bold">admin@pakvista.com</span> • Pass:{" "}
-            <span className="font-mono font-bold">admin123</span>
-          </p>
-        </div>
 
         <div className="text-center">
           <Link

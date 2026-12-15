@@ -1,12 +1,47 @@
 const express = require("express");
+const crypto = require("crypto");
 const Package = require("../models/packageModel");
 const Booking = require("../models/bookingModel");
 const Inquiry = require("../models/inquiryModel");
 const Review = require("../models/reviewModel");
 const Blog = require("../models/blogModel");
+const Admin = require("../models/adminModel");
 const store = require("../data/store");
 
 const router = express.Router();
+
+// Real Admin Authentication (backed by MongoDB Atlas)
+router.post("/auth/login", async (req, res) => {
+  try {
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required." });
+    }
+
+    const admin = await Admin.findOne({ email: email.trim().toLowerCase() });
+    if (!admin || !admin.verifyPassword(password)) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+
+    const secret = process.env.AUTH_SECRET || "pakvista-secure-session-key";
+    const payload = Buffer.from(
+      JSON.stringify({ id: admin._id, email: admin.email, role: admin.role, iat: Date.now() })
+    ).toString("base64url");
+    const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
+    const token = `${payload}.${signature}`;
+
+    res.status(200).json({
+      token,
+      user: {
+        email: admin.email,
+        name: admin.name,
+        role: admin.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
 
 // Bookings endpoints
 router.get("/bookings", async (req, res) => {
