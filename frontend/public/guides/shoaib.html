@@ -3,85 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shoaib — PakVista Personal Viva &amp; Code Guide</title>
+    <title>Shoaib — PakVista Personal Guide</title>
     <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
-      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
-      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
-      .container { max-width: 920px; margin: 0 auto; }
-      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
-      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
-      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
-      .btn-primary { background: #38bdf8; color: #050e26; }
-      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
-      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
-      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 12px; }
-      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
-      .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
-      ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #334155; }
-      .qa { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 10px; }
-      .qa:last-child { margin-bottom: 0; }
-      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
-      .qa p { font-size: 13.5px; color: #334155; }
-      .flow { font-size: 14px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; }
-      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
-      @media (max-width: 680px) {
-        .hero { padding: 32px 16px 38px; }
-        main { padding: 18px 14px 48px; }
-        .card { padding: 18px; }
-        .cols { grid-template-columns: 1fr; }
-        .nav-links { flex-direction: column; }
-        .btn { width: 100%; justify-content: center; }
-      }
-    </style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #38bdf8; color: #050e26; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .member-id { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
+  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
+  .pill-lead { background: #dcfce7; color: #166534; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
+  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+  .qa:last-child { margin-bottom: 0; }
+  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
+  .qa p { font-size: 13px; color: #334155; }
+  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-pill { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease; }
+  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+  @media (max-width: 680px) {
+    .hero { padding: 32px 16px 38px; }
+    main { padding: 18px 14px 48px; }
+    .card { padding: 18px; border-radius: 16px; }
+    .cols { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
   </head>
   <body>
     <header class="hero">
       <div class="container">
-        <span class="badge">Member 5 • Personal Viva Guide</span>
+        <span class="badge">Member 5 • Personal Viva &amp; Code Guide</span>
         <h1>Shoaib</h1>
         <p>About Us, Contact Concierge, Support FAQ & Inquiries</p>
         <div class="nav-links">
-          <a class="btn btn-primary" href="/team.html">← All Team Members</a>
-          <a class="btn btn-ghost" href="/docs.html">Full Project Docs</a>
+          <a class="btn btn-primary" href="/team.html">← Back to Task Division</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
           <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
         </div>
       </div>
     </header>
     <main class="container">
       <section class="card">
-        <h2>1. Your Exact Folders &amp; Files</h2>
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">SH</div>
+            <div>
+              <h2>Shoaib</h2>
+              <p class="member-role">About Us, Contact Concierge, Support FAQ & Inquiries</p>
+            </div>
+          </div>
+          <span class="pill ">4 Frontend + 1 Backend</span>
+        </div>
         <div class="cols">
           <div class="box">
-            <h3>Frontend Files</h3>
-            <ul><li>frontend/src/pages/About.jsx — Assembles AboutHero, OurStory, MissionVision (3D cards), ScrollStats & TeamSection (with bio drawers)</li><li>frontend/src/components/about/TeamSection.jsx & ScrollStats.jsx — Interactive team bio slide-over drawer & scroll-driven stats</li><li>frontend/src/pages/Contact.jsx — Split luxury concierge contact page with live inquiry form</li><li>frontend/src/pages/Support.jsx & PrivacyPolicy.jsx — Categorized FAQ accordion & sticky Table-of-Contents privacy policy</li><li>frontend/src/context/ToastContext.jsx — Global toast notification system used across all public forms & admin actions</li><li>frontend/src/pages/Dashboard.jsx (Inquiries tab) — Admin Contact Responses table to Resolve/Reopen or Delete inquiries</li></ul>
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/About.jsx — Assembles AboutHero, OurStory, MissionVision (3D cards), ScrollStats & TeamSection</li><li>frontend/src/components/about/TeamSection.jsx & ScrollStats.jsx — Interactive team bio slide-over drawer & scroll-driven stats</li><li>frontend/src/pages/Contact.jsx — Split luxury concierge contact page with live inquiry form</li><li>frontend/src/pages/Support.jsx & PrivacyPolicy.jsx — Categorized FAQ accordion & sticky Table-of-Contents privacy policy</li><li>frontend/src/context/ToastContext.jsx — Global toast notification system across all forms & admin actions</li><li>frontend/src/pages/Dashboard.jsx (Inquiries tab) — Admin Contact Responses manager to Resolve/Reopen or Delete inquiries</li></ul>
           </div>
           <div class="box">
-            <h3>Backend Files</h3>
-            <ul><li>backend/models/inquiryModel.js — Mongoose Inquiry schema (id, name, email, phone, tripType, destination, message, status)</li><li>backend/routes/adminRoutes.js — GET /api/inquiries, POST /api/inquiries, PATCH /api/inquiries/:id, DELETE /api/inquiries/:id</li></ul>
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/inquiryModel.js — Mongoose Inquiry schema (id, name, email, phone, tripType, destination, message, status)</li><li>backend/routes/adminRoutes.js — GET / POST / PATCH / DELETE /api/inquiries</li></ul>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h2>2. How Your Module Works (Data Flow)</h2>
-        <div class="flow">When a visitor submits the Contact form on /contact, Contact.jsx sends POST /api/inquiries which saves the message in MongoDB Atlas with status "Open" and triggers a global success Toast via ToastContext. In /dashboard -> Contact Responses (and the Notification Bell), staff can read the inquiry and click Resolve (PATCH /api/inquiries/:id) or Delete (DELETE /api/inquiries/:id).</div>
-      </section>
-      <section class="card">
-        <h2>3. Live Demo Checklist (What to Show in Presentation)</h2>
-        <ol><li>Open https://pakvista.byzunash.com/about — scroll through Our Story, 3D Core Values, Scroll Stats, and click a team member to open the slide-over bio drawer.</li><li>Open /support — expand FAQ accordion items and switch FAQ categories.</li><li>Open /contact — submit a custom trip inquiry and show the global Toast notification.</li><li>Open /dashboard -> Contact Responses — show the new inquiry live from MongoDB and click Resolve.</li></ol>
-      </section>
-      <section class="card">
-        <h2>4. Top Viva Questions &amp; Ready Answers</h2>
-        <div class="qa"><strong>Q: How does ToastContext work across the entire app?</strong><p>A: ToastProvider wraps the whole app in App.jsx and exposes useToast(). Any page or admin component can call showToast({ title, message, type }) to display animated alerts.</p></div><div class="qa"><strong>Q: How are Contact form submissions stored?</strong><p>A: POST /api/inquiries validates and saves the traveler's name, email, phone, tripType, destination, and message into the MongoDB inquiries collection with default status "Open".</p></div><div class="qa"><strong>Q: How does the Team Bio Drawer work on /about?</strong><p>A: Clicking a team card sets selectedMember state in TeamSection.jsx, opening a slide-over drawer with that guide's full biography and specialties.</p></div><div class="qa"><strong>Q: How are inquiries managed in the Admin Panel?</strong><p>A: Super Admin and Tour Manager can toggle Open/Resolved status via PATCH /api/inquiries/:id, and Super Admin can delete inquiries via DELETE /api/inquiries/:id.</p></div>
+        <div class="flow"><strong>How Your Module Works:</strong> Submitting the Contact form on /contact sends POST /api/inquiries, saving the message in MongoDB Atlas with status "Open" and showing a global Toast alert via ToastContext. In /dashboard -> Contact Responses (and the Notification Bell), staff can resolve or delete inquiries.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com/about — scroll through Our Story, 3D Core Values, Scroll Stats, and open a team bio drawer.</li><li>Open /support — expand FAQ accordion items and switch categories.</li><li>Open /contact — submit a custom trip inquiry and show the global Toast notification.</li><li>Open /dashboard -> Contact Responses — show the new inquiry live and click Resolve.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How does ToastContext work?</strong><p>A: ToastProvider wraps the app in App.jsx and exposes useToast() so any component can trigger animated success/error/info notifications.</p></div><div class="qa"><strong>Q: How are Contact form inquiries stored?</strong><p>A: POST /api/inquiries saves name, email, phone, tripType, destination, and message into MongoDB with default status "Open".</p></div><div class="qa"><strong>Q: How does the Team Bio Drawer work on /about?</strong><p>A: Clicking a team card updates selectedMember state in TeamSection.jsx, opening a slide-over drawer with full biography details.</p></div>
+          </div>
+        </div>
       </section>
       <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Shoaib</p>
     </main>

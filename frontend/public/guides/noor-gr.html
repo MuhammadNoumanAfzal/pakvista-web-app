@@ -3,85 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Noor Fatima (GR) — PakVista Personal Viva &amp; Code Guide</title>
+    <title>Noor Fatima (GR) — PakVista Personal Guide</title>
     <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
-      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
-      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
-      .container { max-width: 920px; margin: 0 auto; }
-      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
-      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
-      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
-      .btn-primary { background: #38bdf8; color: #050e26; }
-      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
-      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
-      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 12px; }
-      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
-      .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
-      ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #334155; }
-      .qa { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 10px; }
-      .qa:last-child { margin-bottom: 0; }
-      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
-      .qa p { font-size: 13.5px; color: #334155; }
-      .flow { font-size: 14px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; }
-      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
-      @media (max-width: 680px) {
-        .hero { padding: 32px 16px 38px; }
-        main { padding: 18px 14px 48px; }
-        .card { padding: 18px; }
-        .cols { grid-template-columns: 1fr; }
-        .nav-links { flex-direction: column; }
-        .btn { width: 100%; justify-content: center; }
-      }
-    </style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #38bdf8; color: #050e26; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .member-id { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
+  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
+  .pill-lead { background: #dcfce7; color: #166534; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
+  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+  .qa:last-child { margin-bottom: 0; }
+  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
+  .qa p { font-size: 13px; color: #334155; }
+  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-pill { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease; }
+  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+  @media (max-width: 680px) {
+    .hero { padding: 32px 16px 38px; }
+    main { padding: 18px 14px 48px; }
+    .card { padding: 18px; border-radius: 16px; }
+    .cols { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
   </head>
   <body>
     <header class="hero">
       <div class="container">
-        <span class="badge">Team Lead • Member 1 • Personal Viva Guide</span>
+        <span class="badge">Member 1 • Personal Viva &amp; Code Guide</span>
         <h1>Noor Fatima (GR)</h1>
-        <p>Home Experience, MongoDB Atlas, Role-Based Auth & Reviews</p>
+        <p>Tour Packages, Package Details, Categories, Role-Based Auth & Deployment</p>
         <div class="nav-links">
-          <a class="btn btn-primary" href="/team.html">← All Team Members</a>
-          <a class="btn btn-ghost" href="/docs.html">Full Project Docs</a>
+          <a class="btn btn-primary" href="/team.html">← Back to Task Division</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
           <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
         </div>
       </div>
     </header>
     <main class="container">
       <section class="card">
-        <h2>1. Your Exact Folders &amp; Files</h2>
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">NF</div>
+            <div>
+              <h2>Noor Fatima (GR)</h2>
+              <p class="member-role">Tour Packages, Package Details, Categories, Role-Based Auth & Deployment</p>
+            </div>
+          </div>
+          <span class="pill pill-lead">Team Lead • 3 Frontend + 4 Backend</span>
+        </div>
         <div class="cols">
           <div class="box">
-            <h3>Frontend Files</h3>
-            <ul><li>frontend/src/pages/Home.jsx — Main landing page assembling all Home sections</li><li>frontend/src/components/home/HeroSection.jsx — Auto-sliding Northern Pakistan hero</li><li>frontend/src/components/home/SearchBar.jsx — Floating search bar passing URL params to /packages</li><li>frontend/src/components/home/PackageCategories.jsx — Live travel style carousel from MongoDB</li><li>frontend/src/components/common/Navbar.jsx & Footer.jsx — Floating glass navbar, Dark/Light toggle & animated footer</li><li>frontend/src/pages/Reviews.jsx — Public approved reviews + review submission form</li><li>frontend/src/components/admin/AdminLogin.jsx — Real DB-backed Admin Login screen</li><li>frontend/src/components/admin/AdminAnalytics.jsx — Interactive SVG Revenue & Bookings Trajectory Chart</li></ul>
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/Packages.jsx — Live tour catalog with search, category/duration filters, price sorting, seasonal calendar & budget estimator</li><li>frontend/src/pages/PackageDetail.jsx — Multi-photo slider, quick specs, bullet-point overview, day-by-day itinerary & Included/Excluded lists</li><li>frontend/src/components/admin/AdminLogin.jsx — Real MongoDB-backed Admin Login screen</li><li>frontend/src/components/admin/AdminPackagesTable.jsx & AdminPackageForm.jsx — Multi-image upload, bullet-point overview toolbar, daily routine builder & Included/Excluded editors</li><li>frontend/src/components/admin/AdminCategoriesManager.jsx — Add/Delete custom travel categories with cover photos</li></ul>
           </div>
           <div class="box">
-            <h3>Backend Files</h3>
-            <ul><li>backend/config/db.js — Connects Express to MongoDB Atlas via MONGO_URI</li><li>backend/config/seedDB.js — Auto-seeds initial packages, categories, bookings, blogs, reviews & 3 admin roles</li><li>backend/models/adminModel.js — Mongoose Admin schema with salted scrypt password hashing</li><li>backend/middleware/authMiddleware.js — requireAuth & requireRole middleware verifying HMAC-SHA256 Bearer tokens</li><li>backend/models/reviewModel.js & backend/routes/adminRoutes.js — /api/auth/login & /api/reviews endpoints</li></ul>
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/config/db.js — Connects Express to MongoDB Atlas via MONGO_URI</li><li>backend/models/adminModel.js — Mongoose Admin schema with salted scrypt password hashing</li><li>backend/middleware/authMiddleware.js — requireAuth & requireRole middleware verifying HMAC-SHA256 Bearer tokens</li><li>backend/models/packageModel.js, controllers/packageController.js, routes/packageRoutes.js — Full Packages CRUD API (/api/packages)</li><li>backend/models/categoryModel.js & routes/adminRoutes.js — Categories CRUD API (/api/categories) & /api/auth/login</li></ul>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h2>2. How Your Module Works (Data Flow)</h2>
-        <div class="flow">When an admin logs in on /dashboard, AdminLogin.jsx sends POST /api/auth/login. The backend looks up the email in MongoDB (Admin collection), verifies the salted scrypt hash using timingSafeEqual, and returns a signed HMAC-SHA256 Bearer token + user role. AdminSidebar.jsx uses that role to show/hide allowed tabs, and every admin API call sends Authorization: Bearer <token> checked by requireAuth + requireRole.</div>
-      </section>
-      <section class="card">
-        <h2>3. Live Demo Checklist (What to Show in Presentation)</h2>
-        <ol><li>Open https://pakvista.byzunash.com — show the Hero Slider, Dark/Light mode toggle, and Search Bar.</li><li>Open /reviews — submit a new review and show it stays Pending until approved.</li><li>Open /dashboard — sign in as Super Admin (admin@pakvista.com / admin123), hover the interactive Trajectory Chart, and approve the review.</li><li>Sign out and sign in as Content Editor (editor@pakvista.com / editor123) to prove Role-Based Access Control hides Revenue & Packages.</li></ol>
-      </section>
-      <section class="card">
-        <h2>4. Top Viva Questions &amp; Ready Answers</h2>
-        <div class="qa"><strong>Q: How are passwords stored securely in MongoDB?</strong><p>A: We never store plain-text passwords. adminModel.js generates a random 16-byte salt and hashes passwords using Node crypto.scryptSync (64-byte key), verified with crypto.timingSafeEqual to prevent timing attacks.</p></div><div class="qa"><strong>Q: How does Role-Based Authentication work?</strong><p>A: On login, the server signs a Bearer token with HMAC-SHA256 containing the user role. Protected routes run requireAuth and requireRole(...), returning 401 if unauthenticated or 403 if the role is not permitted.</p></div><div class="qa"><strong>Q: How does the frontend connect to the live backend?</strong><p>A: Every fetch call uses import.meta.env.VITE_API_URL (set to https://api.byzunash.com/api on Hostinger) with localhost:5000 as local fallback.</p></div><div class="qa"><strong>Q: Why is seedDB.js used?</strong><p>A: On first server boot, seedDB.js checks countDocuments() on each MongoDB collection and inserts realistic Northern Pakistan data only if a collection is empty.</p></div>
+        <div class="flow"><strong>How Your Module Works:</strong> When an admin logs in on /dashboard, AdminLogin.jsx sends POST /api/auth/login. The backend verifies the salted scrypt hash in MongoDB and returns a signed HMAC-SHA256 Bearer token + role. Packages.jsx fetches live tours from GET /api/packages and filters via URL params (?q=...&category=...&duration=...). Creating or updating a package or category in /dashboard saves directly to MongoDB Atlas and updates the live website immediately.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com/packages — show live search, category/duration filters, price sorting & Custom Budget Estimator.</li><li>Click any tour card to open /packages/:id — show the multi-image gallery, bullet-point daily itinerary & Included/Excluded lists.</li><li>Open /dashboard — sign in as Super Admin (admin@pakvista.com / admin123), add a Category, and publish a Package with multiple photos.</li><li>Sign out and sign in as Content Editor (editor@pakvista.com / editor123) to prove Role-Based Access Control hides Packages & Revenue.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How are passwords stored securely in MongoDB?</strong><p>A: Passwords are never stored in plain text. adminModel.js generates a random 16-byte salt and hashes passwords using Node crypto.scryptSync (64-byte key), verified with crypto.timingSafeEqual.</p></div><div class="qa"><strong>Q: How does Role-Based Authentication work?</strong><p>A: On login, the server signs a Bearer token with HMAC-SHA256 containing the user role. Protected routes run requireAuth and requireRole(...), returning 401 if unauthenticated or 403 if the role is not permitted.</p></div><div class="qa"><strong>Q: How are multiple images uploaded?</strong><p>A: AdminPackageForm.jsx uses the browser FileReader API with <input type="file" multiple /> to convert selected images to Base64 data URLs stored in MongoDB's gallery array.</p></div><div class="qa"><strong>Q: How do Home search filters work with /packages?</strong><p>A: SearchBar.jsx passes URLSearchParams (?q=...&duration=...) to /packages. Packages.jsx reads them via useSearchParams(), filters live packages, and smooth-scrolls to #packages-results.</p></div>
+          </div>
+        </div>
       </section>
       <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Noor Fatima (GR)</p>
     </main>

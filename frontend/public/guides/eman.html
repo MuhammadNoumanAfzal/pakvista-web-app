@@ -3,85 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eman Fatima — PakVista Personal Viva &amp; Code Guide</title>
+    <title>Eman Fatima — PakVista Personal Guide</title>
     <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
-      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
-      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
-      .container { max-width: 920px; margin: 0 auto; }
-      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
-      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
-      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
-      .btn-primary { background: #38bdf8; color: #050e26; }
-      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
-      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
-      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 12px; }
-      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
-      .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
-      ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #334155; }
-      .qa { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 10px; }
-      .qa:last-child { margin-bottom: 0; }
-      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
-      .qa p { font-size: 13.5px; color: #334155; }
-      .flow { font-size: 14px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; }
-      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
-      @media (max-width: 680px) {
-        .hero { padding: 32px 16px 38px; }
-        main { padding: 18px 14px 48px; }
-        .card { padding: 18px; }
-        .cols { grid-template-columns: 1fr; }
-        .nav-links { flex-direction: column; }
-        .btn { width: 100%; justify-content: center; }
-      }
-    </style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #38bdf8; color: #050e26; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .member-id { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
+  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
+  .pill-lead { background: #dcfce7; color: #166534; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
+  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+  .qa:last-child { margin-bottom: 0; }
+  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
+  .qa p { font-size: 13px; color: #334155; }
+  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-pill { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease; }
+  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+  @media (max-width: 680px) {
+    .hero { padding: 32px 16px 38px; }
+    main { padding: 18px 14px 48px; }
+    .card { padding: 18px; border-radius: 16px; }
+    .cols { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
   </head>
   <body>
     <header class="hero">
       <div class="container">
-        <span class="badge">Member 3 • Personal Viva Guide</span>
+        <span class="badge">Member 3 • Personal Viva &amp; Code Guide</span>
         <h1>Eman Fatima</h1>
         <p>Bookings, Financial Revenue & Live Notification Center</p>
         <div class="nav-links">
-          <a class="btn btn-primary" href="/team.html">← All Team Members</a>
-          <a class="btn btn-ghost" href="/docs.html">Full Project Docs</a>
+          <a class="btn btn-primary" href="/team.html">← Back to Task Division</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
           <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
         </div>
       </div>
     </header>
     <main class="container">
       <section class="card">
-        <h2>1. Your Exact Folders &amp; Files</h2>
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">EF</div>
+            <div>
+              <h2>Eman Fatima</h2>
+              <p class="member-role">Bookings, Financial Revenue & Live Notification Center</p>
+            </div>
+          </div>
+          <span class="pill ">3 Frontend + 2 Backend</span>
+        </div>
         <div class="cols">
           <div class="box">
-            <h3>Frontend Files</h3>
-            <ul><li>frontend/src/pages/PackageDetail.jsx — Live Tour Booking Form (Full Name, Email, Phone, Date, Pickup Time Slot, Guests, live PKR total)</li><li>frontend/src/pages/Dashboard.jsx — Bookings table, status filter tabs, search, status updater & Live Header Notification Bell</li><li>frontend/src/components/admin/AdminBookingDetail.jsx — Printable/detailed Booking Receipt view for any reservation</li><li>frontend/src/components/admin/AdminRevenueView.jsx — Financial Revenue KPIs and revenue-by-package breakdown</li></ul>
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/PackageDetail.jsx — Live Tour Booking Form (Name, Email, Phone, Date, Pickup Time Slot, Guests, live PKR total)</li><li>frontend/src/pages/Dashboard.jsx — Bookings table, status filters, search, status updater & Live Header Notification Bell</li><li>frontend/src/components/admin/AdminBookingDetail.jsx — Detailed Booking Receipt view for any reservation</li><li>frontend/src/components/admin/AdminRevenueView.jsx — Financial Revenue KPIs and revenue-by-package breakdown</li></ul>
           </div>
           <div class="box">
-            <h3>Backend Files</h3>
-            <ul><li>backend/models/bookingModel.js — Mongoose Booking schema (id, traveler, email, phone, packageName, date, pickupTime, guests, amount, status)</li><li>backend/routes/adminRoutes.js — GET /api/bookings, POST /api/bookings, PATCH /api/bookings/:id</li><li>backend/routes/adminRoutes.js — GET /api/analytics (aggregates totalRevenue, confirmedRevenue, pendingRevenue, avgBookingValue, totalBookings)</li></ul>
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/bookingModel.js — Mongoose Booking schema (id, traveler, email, phone, packageName, date, pickupTime, guests, amount, status)</li><li>backend/routes/adminRoutes.js — GET / POST / PATCH /api/bookings & live GET /api/analytics revenue aggregation</li></ul>
           </div>
         </div>
-      </section>
-      <section class="card">
-        <h2>2. How Your Module Works (Data Flow)</h2>
-        <div class="flow">When a traveler submits the Booking Form on /packages/:id, it sends POST /api/bookings which saves a new Booking document in MongoDB with status "Pending". Immediately, the Admin Dashboard Notification Bell increments its red badge. In /dashboard, the admin can open the Booking Receipt, change status to "Confirmed" via PATCH /api/bookings/:id, and GET /api/analytics automatically shifts that amount from Pending Revenue to Confirmed Revenue.</div>
-      </section>
-      <section class="card">
-        <h2>3. Live Demo Checklist (What to Show in Presentation)</h2>
-        <ol><li>Open any package on /packages/:id — fill out the Booking Form and click Confirm Booking to show the live Toast confirmation.</li><li>Open /dashboard — click the Notification Bell in the top header to show the new Pending Booking alert.</li><li>Click the notification to jump to Bookings, open the Booking Detail Receipt, and change status from Pending to Confirmed.</li><li>Open the Revenue tab to show updated Confirmed Revenue and live KPIs.</li></ol>
-      </section>
-      <section class="card">
-        <h2>4. Top Viva Questions &amp; Ready Answers</h2>
-        <div class="qa"><strong>Q: How is total booking amount calculated?</strong><p>A: It multiplies the package pricePerPerson by the selected guests count in real time on the frontend and stores both pricePerPerson and total amount in MongoDB.</p></div><div class="qa"><strong>Q: How does the Live Notification Bell work?</strong><p>A: Dashboard.jsx dynamically filters live MongoDB bookings (status === Pending), inquiries (status === Open), and reviews (status === Pending) into a unified notification list with 1-click navigation.</p></div><div class="qa"><strong>Q: How does GET /api/analytics calculate revenue?</strong><p>A: It queries all MongoDB bookings, excludes Cancelled ones for totalRevenue, sums Confirmed + Completed for confirmedRevenue, and sums Pending for pendingRevenue.</p></div><div class="qa"><strong>Q: Who can view the Financial Revenue tab?</strong><p>A: Only Super Admin (enforced in AdminSidebar.jsx and backend RBAC).</p></div>
+        <div class="flow"><strong>How Your Module Works:</strong> Submitting the Booking Form on /packages/:id sends POST /api/bookings, saving a Pending booking in MongoDB Atlas. The Admin Notification Bell immediately increments its unread badge. Updating a booking to Confirmed via PATCH /api/bookings/:id updates GET /api/analytics in real time, shifting revenue from Pending to Confirmed.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open any tour on /packages/:id — fill out the Booking Form and submit to see the live Toast confirmation.</li><li>Open /dashboard — click the Notification Bell in the top header to view the new Pending Booking alert.</li><li>Click the notification to jump to Bookings, open the Booking Receipt, and mark it Confirmed.</li><li>Open the Revenue tab to show updated Confirmed Revenue and KPIs.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How is total booking amount calculated?</strong><p>A: It multiplies pricePerPerson by the selected guest count in real time and saves both values in MongoDB.</p></div><div class="qa"><strong>Q: How does the Live Notification Bell work?</strong><p>A: Dashboard.jsx aggregates live Pending bookings, Open inquiries, and Pending reviews into a dropdown with 1-click navigation.</p></div><div class="qa"><strong>Q: How does GET /api/analytics calculate revenue?</strong><p>A: It queries MongoDB bookings, excludes Cancelled ones for totalRevenue, sums Confirmed + Completed for confirmedRevenue, and sums Pending for pendingRevenue.</p></div>
+          </div>
+        </div>
       </section>
       <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Eman Fatima</p>
     </main>
