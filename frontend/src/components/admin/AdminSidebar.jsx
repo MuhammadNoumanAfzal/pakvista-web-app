@@ -142,6 +142,18 @@ function AdminSidebar({
                     <PlusCircle className="w-3.5 h-3.5" />
                     <span>Add Package</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => selectView("packages-categories")}
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      activeView === "packages-categories"
+                        ? "bg-emerald-600 text-white"
+                        : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                    }`}
+                  >
+                    <Package className="w-3.5 h-3.5" />
+                    <span>Categories</span>
+                  </button>
                 </div>
               )}
             </div>

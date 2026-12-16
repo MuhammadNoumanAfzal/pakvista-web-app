@@ -6,6 +6,7 @@ const Inquiry = require("../models/inquiryModel");
 const Review = require("../models/reviewModel");
 const Blog = require("../models/blogModel");
 const Admin = require("../models/adminModel");
+const Category = require("../models/categoryModel");
 const store = require("../data/store");
 const { requireAuth, requireRole } = require("../middleware/authMiddleware");
 
@@ -44,6 +45,48 @@ router.post("/auth/login", async (req, res) => {
         role: admin.role,
       },
     });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Categories endpoints (live MongoDB)
+router.get("/categories", async (req, res) => {
+  try {
+    const categories = await Category.find().sort({ createdAt: 1 }).lean();
+    res.status(200).json(categories);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+router.post("/categories", requireAuth, requireRole("Super Admin", "Tour Manager"), async (req, res) => {
+  try {
+    const body = req.body || {};
+    const name = (body.name || "").trim();
+    if (!name) return res.status(400).json({ message: "Category name is required." });
+
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-3);
+    const created = await Category.create({
+      id,
+      name,
+      tagline: body.tagline || "Curated Northern Pakistan tours",
+      trips: body.trips || "New Category",
+      image:
+        body.image ||
+        "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=640&q=75&fm=webp",
+    });
+    res.status(201).json(created);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+router.delete("/categories/:id", requireAuth, requireRole("Super Admin"), async (req, res) => {
+  try {
+    const deleted = await Category.findOneAndDelete({ id: req.params.id });
+    if (!deleted) return res.status(404).json({ message: "Category not found" });
+    res.status(200).json({ message: "Category deleted", id: req.params.id });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

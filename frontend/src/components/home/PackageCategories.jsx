@@ -56,8 +56,18 @@ const travelStyles = [
 
 function PackageCategories() {
   const sliderRef = useRef(null);
+  const [categories, setCategories] = useState(travelStyles);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/categories`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setCategories(data);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -148,7 +158,7 @@ function PackageCategories() {
           onScroll={handleScroll}
           className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pt-3 pb-4"
         >
-          {travelStyles.map((cat) => (
+          {categories.map((cat) => (
             <Link
               key={cat.name}
               to={`/packages?category=${encodeURIComponent(cat.name)}`}

@@ -20,6 +20,7 @@ import AdminLogin from "../components/admin/AdminLogin";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminPackagesTable from "../components/admin/AdminPackagesTable";
 import AdminPackageForm from "../components/admin/AdminPackageForm";
+import AdminCategoriesManager from "../components/admin/AdminCategoriesManager";
 import AdminAnalytics from "../components/admin/AdminAnalytics";
 import AdminRevenueView from "../components/admin/AdminRevenueView";
 import AdminBookingDetail from "../components/admin/AdminBookingDetail";
@@ -51,6 +52,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(false);
 
   const [packages, setPackages] = useState(packagesData);
+  const [categories, setCategories] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [inquiries, setInquiries] = useState([]);
   const [reviews, setReviews] = useState([]);
@@ -74,13 +76,14 @@ function Dashboard() {
   const fetchAllData = useCallback(async () => {
     setLoading(true);
     try {
-      const [pkgRes, bookRes, inqRes, anaRes, revRes, blogRes] = await Promise.all([
+      const [pkgRes, bookRes, inqRes, anaRes, revRes, blogRes, catRes] = await Promise.all([
         fetch(`${API_BASE}/packages`),
         fetch(`${API_BASE}/bookings`),
         fetch(`${API_BASE}/inquiries`),
         fetch(`${API_BASE}/analytics`),
         fetch(`${API_BASE}/reviews`),
         fetch(`${API_BASE}/blogs`),
+        fetch(`${API_BASE}/categories`),
       ]);
       if (pkgRes.ok) setPackages(await pkgRes.json());
       if (bookRes.ok) setBookings(await bookRes.json());
@@ -88,6 +91,7 @@ function Dashboard() {
       if (anaRes.ok) setAnalytics(await anaRes.json());
       if (revRes.ok) setReviews(await revRes.json());
       if (blogRes.ok) setBlogs(await blogRes.json());
+      if (catRes.ok) setCategories(await catRes.json());
     } catch {
       showToast({
         title: "Backend Offline",
@@ -106,6 +110,35 @@ function Dashboard() {
   if (!admin) {
     return <AdminLogin onLoginSuccess={(user) => setAdmin(user)} />;
   }
+
+  const handleAddCategory = async (payload) => {
+    const res = await fetch(`${API_BASE}/categories`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}),
+      },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      showToast({ title: "Category Added", message: `"${payload.name}" is now live.`, type: "success" });
+      await fetchAllData();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      showToast({ title: "Failed", message: err.message || "Could not add category.", type: "error" });
+    }
+  };
+
+  const handleDeleteCategory = async (id) => {
+    const res = await fetch(`${API_BASE}/categories/${id}`, {
+      method: "DELETE",
+      headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {},
+    });
+    if (res.ok) {
+      showToast({ title: "Category Deleted", message: "Removed from MongoDB.", type: "info" });
+      await fetchAllData();
+    }
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("pakvista_admin_auth");
@@ -491,6 +524,15 @@ function Dashboard() {
               onRequestDelete={(pkg) => setConfirmDelete({ type: "package", item: pkg })}
             />
           )}
+          {activeView === "packages-categories" && (
+            <AdminCategoriesManager
+              categories={categories}
+              onAddCategory={handleAddCategory}
+              onDeleteCategory={handleDeleteCategory}
+              canDelete={admin.role === "Super Admin"}
+            />
+          )}
+
           {activeView === "packages-add" && (
             <AdminPackageForm
               key={editingPkg?.id || "new"}

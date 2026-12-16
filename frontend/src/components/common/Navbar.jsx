@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, Moon, ShoppingBag, Sun } from "lucide-react";
-import { useCart } from "../../context/CartContext";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import pakvistaLogo from "../../assets/pakvista-logo.jpg";
 
 const navItems = [
@@ -15,7 +14,6 @@ const navItems = [
 ];
 
 function Navbar() {
-  const { totalItems, setCartOpen } = useCart();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(() =>
     typeof window !== "undefined" ? window.scrollY > 24 : false
@@ -179,20 +177,6 @@ function Navbar() {
           </ul>
         </nav>
         <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            aria-label="Open Trip Cart"
-            className="relative grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-sky-500 hover:border-sky-400"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-sky-400 text-[#050E26] text-[10px] font-extrabold flex items-center justify-center shadow">
-                {totalItems}
-              </span>
-            )}
-          </button>
-
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
