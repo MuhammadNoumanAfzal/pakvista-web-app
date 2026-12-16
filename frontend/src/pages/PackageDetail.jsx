@@ -24,16 +24,19 @@ function PackageDetail() {
   const { id } = useParams();
   const { showToast } = useToast();
   const [allPackages, setAllPackages] = useState(packagesData);
+  const [loadingPkg, setLoadingPkg] = useState(true);
   const pkg = allPackages.find((item) => item.id === id) || getPackageById(id);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000/api")}/packages`)
+    setLoadingPkg(true);
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/packages`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setAllPackages(data);
       })
-      .catch(() => {});
-  }, []);
+      .catch(() => {})
+      .finally(() => setLoadingPkg(false));
+  }, [id]);
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [guests, setGuests] = useState(2);
@@ -62,6 +65,19 @@ function PackageDetail() {
     }, 4500);
     return () => clearInterval(timer);
   }, [gallery.length, paused]);
+
+  if (!pkg && loadingPkg) {
+    return (
+      <section className="min-h-[70vh] flex items-center justify-center bg-white dark:bg-[#050E26] px-4">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 mx-auto rounded-full border-4 border-sky-200 border-t-sky-600 animate-spin" />
+          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+            Loading tour package details...
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   if (!pkg) {
     return (
@@ -286,7 +302,9 @@ function PackageDetail() {
                   About This Journey
                 </h2>
               </div>
-              <p className="section-body text-slate-600 dark:text-slate-300">{pkg.overview}</p>
+              <div className="section-body text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                {pkg.overview}
+              </div>
 
               <div className="flex flex-wrap gap-2.5 pt-2">
                 {pkg.highlights.map((item) => (
@@ -318,9 +336,11 @@ function PackageDetail() {
                     <h3 className="text-base font-bold text-slate-900 dark:text-slate-50 mt-0.5">
                       {step.title}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                      {step.description}
-                    </p>
+                    <div className="mt-1.5 space-y-1 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                      {(step.description || "").split("\n").map((line, i) => (
+                        <p key={i}>{line}</p>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>

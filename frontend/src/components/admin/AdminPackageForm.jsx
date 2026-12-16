@@ -28,15 +28,53 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
     image:
       initialData?.image ||
       "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=75&fm=webp",
+    gallery: Array.isArray(initialData?.gallery) ? initialData.gallery : [],
     overview: initialData?.overview || "",
     highlights: initialData?.highlights || ["Luxury Hotel", "4x4 Jeep", "Local Guide"],
+    included:
+      Array.isArray(initialData?.included) && initialData.included.length
+        ? initialData.included
+        : ["Verified 4-Star Mountain Stays", "Luxury AC Transport & 4x4 Jeeps", "Daily Breakfast & Local Guide"],
+    excluded:
+      Array.isArray(initialData?.excluded) && initialData.excluded.length
+        ? initialData.excluded
+        : ["Lunches & Personal Expenses", "Optional Adventure Activities"],
     itinerary: initialData?.itinerary || [
       { day: "Day 01", title: "Departure & Scenic Drive", description: "" },
     ],
   });
 
   const [newHighlight, setNewHighlight] = useState("");
+  const [newIncluded, setNewIncluded] = useState("");
+  const [newExcluded, setNewExcluded] = useState("");
   const [previewOverview, setPreviewOverview] = useState(false);
+
+  const handleGalleryUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (typeof reader.result === "string") {
+          setForm((prev) => ({ ...prev, gallery: [...prev.gallery, reader.result] }));
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const addIncluded = () => {
+    const val = newIncluded.trim();
+    if (!val || form.included.includes(val)) return;
+    setForm((prev) => ({ ...prev, included: [...prev.included, val] }));
+    setNewIncluded("");
+  };
+
+  const addExcluded = () => {
+    const val = newExcluded.trim();
+    if (!val || form.excluded.includes(val)) return;
+    setForm((prev) => ({ ...prev, excluded: [...prev.excluded, val] }));
+    setNewExcluded("");
+  };
 
   const insertOverviewFormat = (snippet) => {
     setForm((prev) => ({
@@ -118,8 +156,11 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
       rating: Number(form.rating) || 4.8,
       reviews: initialData?.reviews || 12,
       image: form.image.trim(),
+      gallery: form.gallery.length ? form.gallery : [form.image.trim()].filter(Boolean),
       overview: form.overview.trim(),
       highlights: form.highlights,
+      included: form.included,
+      excluded: form.excluded,
       itinerary: form.itinerary,
       });
     } finally {
@@ -273,6 +314,45 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
             className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white"
           />
         </div>
+        <div className="md:col-span-3 space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Gallery Photos (Multiple Images Supported — {form.gallery.length} added)
+            </label>
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold cursor-pointer transition-colors">
+              <Upload className="w-3.5 h-3.5" />
+              <span>Upload Multiple Photos</span>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleGalleryUpload}
+                className="hidden"
+              />
+            </label>
+          </div>
+          {form.gallery.length > 0 && (
+            <div className="flex flex-wrap gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              {form.gallery.map((src, idx) => (
+                <div key={idx} className="relative group w-20 h-16 rounded-xl overflow-hidden border border-emerald-200">
+                  <img src={src} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        gallery: prev.gallery.filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-950/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -328,6 +408,109 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
           placeholder="Write a compelling summary of this journey..."
           className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white resize-none"
         />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          {/* What's Included */}
+          <div className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100 space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700">
+              What&apos;s Included ({form.included.length})
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newIncluded}
+                onChange={(e) => setNewIncluded(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addIncluded();
+                  }
+                }}
+                placeholder="e.g. Daily Breakfast, 4x4 Jeep..."
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-200 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
+              />
+              <button
+                type="button"
+                onClick={addIncluded}
+                className="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+              >
+                + Add
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {form.included.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-xs font-medium"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        included: prev.included.filter((i) => i !== item),
+                      }))
+                    }
+                    className="text-emerald-500 hover:text-rose-600 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* What's Not Included */}
+          <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-rose-700">
+              What&apos;s Not Included ({form.excluded.length})
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newExcluded}
+                onChange={(e) => setNewExcluded(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addExcluded();
+                  }
+                }}
+                placeholder="e.g. Lunches, Boating Fees..."
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs text-slate-900 focus:outline-none focus:border-rose-500"
+              />
+              <button
+                type="button"
+                onClick={addExcluded}
+                className="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer"
+              >
+                + Add
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {form.excluded.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-800 text-xs font-medium"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        excluded: prev.excluded.filter((i) => i !== item),
+                      }))
+                    }
+                    className="text-rose-400 hover:text-rose-700 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
       <div className="space-y-3">
         <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -371,6 +554,109 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
               </button>
             </span>
           ))}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          {/* What's Included */}
+          <div className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100 space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700">
+              What&apos;s Included ({form.included.length})
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newIncluded}
+                onChange={(e) => setNewIncluded(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addIncluded();
+                  }
+                }}
+                placeholder="e.g. Daily Breakfast, 4x4 Jeep..."
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-200 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
+              />
+              <button
+                type="button"
+                onClick={addIncluded}
+                className="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+              >
+                + Add
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {form.included.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-xs font-medium"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        included: prev.included.filter((i) => i !== item),
+                      }))
+                    }
+                    className="text-emerald-500 hover:text-rose-600 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* What's Not Included */}
+          <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-rose-700">
+              What&apos;s Not Included ({form.excluded.length})
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newExcluded}
+                onChange={(e) => setNewExcluded(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addExcluded();
+                  }
+                }}
+                placeholder="e.g. Lunches, Boating Fees..."
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs text-slate-900 focus:outline-none focus:border-rose-500"
+              />
+              <button
+                type="button"
+                onClick={addExcluded}
+                className="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer"
+              >
+                + Add
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {form.excluded.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-800 text-xs font-medium"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        excluded: prev.excluded.filter((i) => i !== item),
+                      }))
+                    }
+                    className="text-rose-400 hover:text-rose-700 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <div className="space-y-3">

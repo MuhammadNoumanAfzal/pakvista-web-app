@@ -73,6 +73,13 @@ function Dashboard() {
   const [editingPkg, setEditingPkg] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
+  useEffect(() => {
+    document.title = "PakVista Admin — Management Panel";
+    return () => {
+      document.title = "PakVista — Northern Pakistan Tours & Travel";
+    };
+  }, []);
+
   const fetchAllData = useCallback(async () => {
     setLoading(true);
     try {
