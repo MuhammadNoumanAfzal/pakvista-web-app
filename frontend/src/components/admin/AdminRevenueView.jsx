@@ -7,7 +7,6 @@ function AdminRevenueView({ analytics, bookings, packages }) {
   const avgBookingValue = analytics?.avgBookingValue || 0;
   const totalRevenue = analytics?.totalRevenue || 0;
 
-  // Group revenue by package
   const byPackage = bookings
     .filter((b) => b.status !== "Cancelled")
     .reduce((acc, b) => {

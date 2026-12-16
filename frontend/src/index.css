@@ -40,7 +40,6 @@ h4,
   background-color: #050e26;
 }
 
-/* Unified Site-wide Typography Scale */
 .section-kicker {
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -63,7 +62,6 @@ h4,
   line-height: 1.65;
 }
 
-/* Unified Animated Buttons */
 .btn-primary,
 .btn-secondary {
   position: relative;
@@ -154,7 +152,6 @@ h4,
   transform: translateX(4px);
 }
 
-/* Hide scrollbar for smooth sliders */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -163,7 +160,6 @@ h4,
   scrollbar-width: none;
 }
 
-/* Infinite SVG Line Draw Animation for Footer Diagram */
 @keyframes drawLoop {
   0% {
     stroke-dashoffset: var(--path-len, 2200);
@@ -189,7 +185,6 @@ h4,
   animation: drawLoop 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Subtle Ken Burns zoom for Hero Sliders */
 @keyframes kenBurns {
   0% {
     transform: scale(1);
@@ -203,7 +198,6 @@ h4,
   animation: kenBurns 8s ease-out forwards;
 }
 
-/* Lenis High-End Smooth Scroll */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -213,7 +207,6 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Global Smooth Scroll Reveal Animation — Choreographed Multi-Direction */
 .reveal-section {
   opacity: 0;
   transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -262,7 +255,6 @@ html.lenis body {
   }
 }
 
-/* Directional Hero Text Reveal Animations (Slower, Cinematic) */
 @keyframes heroFromTop {
   from {
     opacity: 0;

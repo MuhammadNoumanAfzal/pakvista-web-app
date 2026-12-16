@@ -198,7 +198,6 @@ function Footer() {
         String((valueIndex + 1) % FOOTER_DATA.coreValues.length)
       );
     } catch {
-      // Storage may be unavailable.
     }
   }, [valueIndex]);
 

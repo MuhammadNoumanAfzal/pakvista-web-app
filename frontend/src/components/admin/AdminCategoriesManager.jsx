@@ -43,7 +43,6 @@ function AdminCategoriesManager({ categories = [], onAddCategory, onDeleteCatego
 
   return (
     <div className="space-y-6">
-      {/* Add Category Form */}
       <form
         onSubmit={handleSubmit}
         className="bg-white rounded-3xl border border-emerald-100 shadow-sm p-6 sm:p-8 space-y-5"
@@ -128,7 +127,6 @@ function AdminCategoriesManager({ categories = [], onAddCategory, onDeleteCatego
         </div>
       </form>
 
-      {/* Existing Categories Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {categories.map((cat) => (
           <div

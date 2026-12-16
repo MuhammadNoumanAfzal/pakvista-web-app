@@ -29,7 +29,6 @@ const categories = [
   "4x4 Road Trips",
 ];
 
-// Vibrant sunlit greenery & waterfall valley backdrops
 const heroBackdrops = [
   "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1280&q=75&fm=webp",
   "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=75&fm=webp",

@@ -37,7 +37,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
     setActiveTab(TABS[next].id);
   };
 
-  // SVG chart dimensions
   const width = 680;
   const height = 240;
   const padL = 56;
@@ -58,7 +57,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
     return { ...d, val, x, y };
   });
 
-  // Smooth cubic bezier path
   const linePath = points.reduce((acc, pt, i) => {
     if (i === 0) return `M ${pt.x} ${pt.y}`;
     const prev = points[i - 1];
@@ -73,7 +71,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1];
 
-  // Category counts
   const categoryCounts = packages.reduce((acc, pkg) => {
     const cat = pkg.category || "Other";
     acc[cat] = (acc[cat] || 0) + 1;
@@ -96,7 +93,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Left: Interactive Trajectory Line/Area Chart */}
       <div className="lg:col-span-8 bg-white rounded-3xl border border-emerald-100 shadow-sm p-6 sm:p-7 flex flex-col justify-between space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -189,7 +185,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
                 </linearGradient>
               </defs>
 
-              {/* Horizontal Gridlines & Dual Y-Axis Labels */}
               {yTicks.map((t) => {
                 const y = padT + plotH - t * plotH;
                 const leftLabel =
@@ -228,10 +223,8 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
                 );
               })}
 
-              {/* Area Fill */}
               <path d={areaPath} fill="url(#pakvistaAreaGrad)" />
 
-              {/* Smooth Trajectory Line */}
               <path
                 d={linePath}
                 fill="none"
@@ -241,7 +234,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
                 strokeLinejoin="round"
               />
 
-              {/* Hover Vertical Guide */}
               {hovered && (
                 <line
                   x1={hovered.x}
@@ -254,7 +246,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
                 />
               )}
 
-              {/* Interactive Data Nodes & X-Axis Labels */}
               {points.map((pt, idx) => {
                 const isHovered = hoveredIdx === idx;
                 return (
@@ -295,7 +286,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
               })}
             </svg>
 
-            {/* Dark Floating Tooltip (matching screenshot) */}
             {hovered && (
               <div
                 style={{
@@ -320,7 +310,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
           </div>
         )}
 
-        {/* Bottom Summary Strip */}
         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-500">
             <span className="w-2 h-2 rounded-full bg-emerald-600" />
@@ -341,7 +330,6 @@ function AdminAnalytics({ monthlyMetrics = [], packages = [], bookings = [], ana
         </div>
       </div>
 
-      {/* Right: Operations Health & Revenue Mix Card */}
       <div className="lg:col-span-4 bg-white rounded-3xl border border-emerald-100 shadow-sm p-6 sm:p-7 flex flex-col justify-between space-y-6">
         <div className="space-y-5">
           <div className="flex items-start justify-between">

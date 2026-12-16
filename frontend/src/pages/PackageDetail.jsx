@@ -122,7 +122,6 @@ function PackageDetail() {
         }),
       });
     } catch {
-      // Proceed gracefully even if backend is offline
     }
     setBooked(true);
     showToast({

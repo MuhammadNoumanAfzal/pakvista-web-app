@@ -409,7 +409,6 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
           className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white resize-none"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          {/* What's Included */}
           <div className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100 space-y-3">
             <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700">
               What&apos;s Included ({form.included.length})
@@ -460,7 +459,6 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
             </div>
           </div>
 
-          {/* What's Not Included */}
           <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-3">
             <label className="block text-xs font-bold uppercase tracking-wider text-rose-700">
               What&apos;s Not Included ({form.excluded.length})
@@ -556,7 +554,6 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
           ))}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          {/* What's Included */}
           <div className="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-100 space-y-3">
             <label className="block text-xs font-bold uppercase tracking-wider text-emerald-700">
               What&apos;s Included ({form.included.length})
@@ -607,7 +604,6 @@ function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
             </div>
           </div>
 
-          {/* What's Not Included */}
           <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-3">
             <label className="block text-xs font-bold uppercase tracking-wider text-rose-700">
               What&apos;s Not Included ({form.excluded.length})

@@ -1,4 +1,3 @@
-// Resilient shared data store for PakVista API (used when MongoDB is offline)
 const store = {
   packages: [
     {

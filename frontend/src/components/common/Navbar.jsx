@@ -23,7 +23,6 @@ function Navbar() {
     () => localStorage.getItem("theme") === "dark"
   );
 
-  // Sliding hover bubble state for desktop pill nav
   const navListRef = useRef(null);
   const itemRefs = useRef({});
   const [bubble, setBubble] = useState({ left: 0, width: 0, visible: false });
@@ -59,7 +58,6 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu on route change & Escape key
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
@@ -73,7 +71,6 @@ function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  // Snap bubble to active route by default
   const moveBubbleTo = (path) => {
     const el = itemRefs.current[path];
     if (!el) {

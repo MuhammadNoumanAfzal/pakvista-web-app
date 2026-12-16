@@ -257,7 +257,6 @@ function Dashboard() {
       try {
         await fetch(`${API_BASE}/packages/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
-        // fallback
       }
       setPackages((prev) => prev.filter((p) => p.id !== confirmDelete.item.id));
       showToast({
@@ -269,7 +268,6 @@ function Dashboard() {
       try {
         await fetch(`${API_BASE}/inquiries/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
-        // fallback
       }
       setInquiries((prev) => prev.filter((i) => i.id !== confirmDelete.item.id));
       showToast({
@@ -281,7 +279,6 @@ function Dashboard() {
       try {
         await fetch(`${API_BASE}/reviews/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
-        // fallback
       }
       setReviews((prev) => prev.filter((r) => r.id !== confirmDelete.item.id));
       showToast({
@@ -293,7 +290,6 @@ function Dashboard() {
       try {
         await fetch(`${API_BASE}/blogs/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
-        // fallback
       }
       setBlogs((prev) => prev.filter((b) => b.id !== confirmDelete.item.id));
       showToast({
@@ -353,7 +349,6 @@ function Dashboard() {
         body: JSON.stringify({ status }),
       });
     } catch {
-      // fallback
     }
     setReviews((prev) =>
       prev.map((r) => (r.id === rev.id ? { ...r, status } : r))
@@ -376,7 +371,6 @@ function Dashboard() {
         body: JSON.stringify({ status: newStatus }),
       });
     } catch {
-      // fallback
     }
     setBookings((prev) =>
       prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b))
@@ -401,7 +395,6 @@ function Dashboard() {
         body: JSON.stringify({ status: nextStatus }),
       });
     } catch {
-      // fallback
     }
     setInquiries((prev) =>
       prev.map((item) => (item.id === inq.id ? { ...item, status: nextStatus } : item))
@@ -458,7 +451,6 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Live Notification Bell */}
             <div className="relative">
               <button
                 type="button"

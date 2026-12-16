@@ -62,7 +62,6 @@ function Contact() {
         body: JSON.stringify(form),
       });
     } catch {
-      // Proceed gracefully even if backend is offline
     }
     setSubmitted(true);
     showToast({

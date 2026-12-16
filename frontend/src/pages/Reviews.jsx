@@ -62,7 +62,6 @@ function Reviews() {
         body: JSON.stringify(form),
       });
     } catch {
-      // Fallback gracefully
     }
     setSubmitted(true);
     showToast({

@@ -20,7 +20,6 @@ function MainLayout() {
     pathname === "/reviews" ||
     pathname.startsWith("/blog");
 
-  // High-end Lenis Smooth Scroll
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
@@ -47,7 +46,6 @@ function MainLayout() {
     };
   }, []);
 
-  // Scroll to top immediately on route change + attach slower scroll-reveal observer
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
@@ -55,7 +53,6 @@ function MainLayout() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     const sections = Array.from(document.querySelectorAll("main section"));
-    // Skip the first hero section and any sticky scroll-stats section
     const targets = sections.filter(
       (el, idx) => idx > 0 && !el.classList.contains("h-[320svh]")
     );

@@ -12,12 +12,10 @@ const { requireAuth, requireRole } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Verify current session & role
 router.get("/auth/me", requireAuth, (req, res) => {
   res.status(200).json({ user: req.user });
 });
 
-// Real Admin Authentication (backed by MongoDB Atlas)
 router.post("/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body || {};
@@ -50,7 +48,6 @@ router.post("/auth/login", async (req, res) => {
   }
 });
 
-// Categories endpoints (live MongoDB)
 router.get("/categories", async (req, res) => {
   try {
     const categories = await Category.find().sort({ createdAt: 1 }).lean();
@@ -92,7 +89,6 @@ router.delete("/categories/:id", requireAuth, requireRole("Super Admin"), async 
   }
 });
 
-// Bookings endpoints
 router.get("/bookings", async (req, res) => {
   try {
     const bookings = await Booking.find().sort({ createdAt: -1 }).lean();
@@ -137,7 +133,6 @@ router.patch("/bookings/:id", requireAuth, requireRole("Super Admin", "Tour Mana
   }
 });
 
-// Inquiries endpoints
 router.get("/inquiries", async (req, res) => {
   try {
     const inquiries = await Inquiry.find().sort({ createdAt: -1 }).lean();
@@ -189,7 +184,6 @@ router.delete("/inquiries/:id", requireAuth, requireRole("Super Admin"), async (
   }
 });
 
-// Reviews endpoints (public approved + admin moderation)
 router.get("/reviews", async (req, res) => {
   try {
     const { status } = req.query;
@@ -242,7 +236,6 @@ router.delete("/reviews/:id", requireAuth, requireRole("Super Admin"), async (re
   }
 });
 
-// Blogs endpoints
 router.get("/blogs", async (req, res) => {
   try {
     const blogs = await Blog.find().sort({ createdAt: -1 }).lean();
@@ -308,7 +301,6 @@ router.delete("/blogs/:id", requireAuth, requireRole("Super Admin"), async (req,
   }
 });
 
-// Analytics & Revenue summary endpoint
 router.get("/analytics", async (req, res) => {
   try {
     const [totalPackages, bookings, openInquiries] = await Promise.all([
