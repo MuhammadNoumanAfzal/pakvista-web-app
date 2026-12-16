@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  Bell,
   CalendarCheck,
   CheckCircle2,
   DollarSign,
@@ -72,6 +73,40 @@ function Dashboard() {
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [editingPkg, setEditingPkg] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [notifOpen, setNotifOpen] = useState(false);
+
+  const notifications = [
+    ...bookings
+      .filter((b) => b.status === "Pending")
+      .map((b) => ({
+        id: `book-${b.id}`,
+        type: "Booking",
+        title: `New Booking: ${b.traveler}`,
+        subtitle: `${b.packageName} • ${b.guests} guests`,
+        targetView: "bookings-all",
+        badgeClass: "bg-amber-100 text-amber-800",
+      })),
+    ...inquiries
+      .filter((i) => i.status === "Open")
+      .map((i) => ({
+        id: `inq-${i.id}`,
+        type: "Contact",
+        title: `Inquiry from ${i.name}`,
+        subtitle: `${i.destination} — ${i.tripType}`,
+        targetView: "inquiries",
+        badgeClass: "bg-sky-100 text-sky-800",
+      })),
+    ...reviews
+      .filter((r) => r.status === "Pending")
+      .map((r) => ({
+        id: `rev-${r.id}`,
+        type: "Review",
+        title: `Pending Review: ${r.name}`,
+        subtitle: `${r.rating}★ on ${r.trip}`,
+        targetView: "reviews",
+        badgeClass: "bg-emerald-100 text-emerald-800",
+      })),
+  ];
 
   useEffect(() => {
     document.title = "PakVista Admin — Management Panel";
@@ -423,6 +458,67 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3">
+            {/* Live Notification Bell */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setNotifOpen((v) => !v)}
+                title="Notifications"
+                className="relative p-2 rounded-xl border border-emerald-100 text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+              >
+                <Bell className="w-4 h-4" />
+                {notifications.length > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">
+                    {notifications.length}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-emerald-100 shadow-2xl shadow-slate-900/15 z-50 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-emerald-50/50">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                      Notifications ({notifications.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setNotifOpen(false)}
+                      className="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                    {notifications.length === 0 ? (
+                      <p className="p-6 text-center text-xs text-slate-500">
+                        All caught up! No pending bookings, inquiries, or reviews.
+                      </p>
+                    ) : (
+                      notifications.map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveView(n.targetView);
+                            setNotifOpen(false);
+                          }}
+                          className="w-full text-left px-4 py-3 hover:bg-emerald-50/50 transition-colors flex items-start justify-between gap-3 cursor-pointer"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 truncate">{n.title}</p>
+                            <p className="text-[11px] text-slate-500 truncate mt-0.5">{n.subtitle}</p>
+                          </div>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${n.badgeClass}`}>
+                            {n.type}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={fetchAllData}
