@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maryam Fatima — PakVista Personal Viva &amp; Code Guide</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+      .container { max-width: 920px; margin: 0 auto; }
+      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 12px; }
+      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+      .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+      ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #334155; }
+      .qa { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 10px; }
+      .qa:last-child { margin-bottom: 0; }
+      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
+      .qa p { font-size: 13.5px; color: #334155; }
+      .flow { font-size: 14px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+      @media (max-width: 680px) {
+        .hero { padding: 32px 16px 38px; }
+        main { padding: 18px 14px 48px; }
+        .card { padding: 18px; }
+        .cols { grid-template-columns: 1fr; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Member 2 • Personal Viva Guide</span>
+        <h1>Maryam Fatima</h1>
+        <p>Tour Packages, Package Details & Categories Module</p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/team.html">← All Team Members</a>
+          <a class="btn btn-ghost" href="/docs.html">Full Project Docs</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="card">
+        <h2>1. Your Exact Folders &amp; Files</h2>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Files</h3>
+            <ul><li>frontend/src/pages/Packages.jsx — Live tour catalog with search, category/duration filters, price sorting, seasonal calendar & budget estimator</li><li>frontend/src/pages/PackageDetail.jsx — Multi-photo slider, quick specs, bullet-point overview, day-by-day itinerary & Included/Excluded lists</li><li>frontend/src/components/admin/AdminPackagesTable.jsx — Searchable admin table for viewing/editing/deleting packages</li><li>frontend/src/components/admin/AdminPackageForm.jsx — Rich form with multi-image upload, bullet-point overview toolbar, day-by-day routine builder & Included/Excluded editors</li><li>frontend/src/components/admin/AdminCategoriesManager.jsx — Add/Delete custom travel categories with cover photos</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Files</h3>
+            <ul><li>backend/models/packageModel.js — Mongoose Package schema (price, gallery[], highlights[], included[], excluded[], itinerary[])</li><li>backend/controllers/packageController.js — Full CRUD logic (getPackages, createPackage, updatePackage, deletePackage)</li><li>backend/routes/packageRoutes.js — Mounts GET/POST/PUT/DELETE /api/packages with RBAC protection</li><li>backend/models/categoryModel.js — Mongoose Category schema (name, tagline, trips, image)</li><li>backend/routes/adminRoutes.js — GET/POST/DELETE /api/categories endpoints</li></ul>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>2. How Your Module Works (Data Flow)</h2>
+        <div class="flow">Packages.jsx fetches live packages from GET /api/packages and reads URL query params (?q=...&category=...&duration=...) via useSearchParams() to filter and auto-scroll straight to matching tours. When an admin creates a package or category in /dashboard, POST /api/packages or POST /api/categories saves it to MongoDB Atlas, and both the Home page and Packages page immediately show the new data.</div>
+      </section>
+      <section class="card">
+        <h2>3. Live Demo Checklist (What to Show in Presentation)</h2>
+        <ol><li>Open https://pakvista.byzunash.com/packages — demonstrate live search, category pills, price sort, and the Custom Trip Budget Estimator.</li><li>Click any tour card to open /packages/:id — show the multi-image gallery, bullet-point daily itinerary, and What's Included / Not Included lists.</li><li>Open /dashboard -> Packages -> Categories — add a new category and show it appears in the Add Package dropdown.</li><li>Open Packages -> Add Package — show multi-image upload, + Point daily routine editor, and publish a package live.</li></ol>
+      </section>
+      <section class="card">
+        <h2>4. Top Viva Questions &amp; Ready Answers</h2>
+        <div class="qa"><strong>Q: How do Home page search filters work with /packages?</strong><p>A: SearchBar.jsx builds URLSearchParams (?q=...&duration=...) and navigates to /packages. Packages.jsx reads those params with useSearchParams(), applies the filters, and smooth-scrolls to #packages-results.</p></div><div class="qa"><strong>Q: How are multiple images uploaded without a third-party cloud?</strong><p>A: AdminPackageForm.jsx uses the browser FileReader API with <input type="file" multiple /> to convert selected images to Base64 data URLs, stored in MongoDB's gallery array (Express JSON limit is set to 10mb).</p></div><div class="qa"><strong>Q: Why does PackageDetail show a loading spinner instead of 404?</strong><p>A: While fetching live packages from MongoDB Atlas, loadingPkg stays true so newly created packages never flash a 404 screen before the API responds.</p></div><div class="qa"><strong>Q: Who is allowed to delete a package?</strong><p>A: In packageRoutes.js, POST and PUT allow Super Admin and Tour Manager, while DELETE is restricted strictly to Super Admin via requireRole("Super Admin").</p></div>
+      </section>
+      <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Maryam Fatima</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noor Fatima — PakVista Personal Viva &amp; Code Guide</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+      .container { max-width: 920px; margin: 0 auto; }
+      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 8px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 12px; }
+      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+      .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+      ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #334155; }
+      .qa { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 10px; }
+      .qa:last-child { margin-bottom: 0; }
+      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
+      .qa p { font-size: 13.5px; color: #334155; }
+      .flow { font-size: 14px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+      @media (max-width: 680px) {
+        .hero { padding: 32px 16px 38px; }
+        main { padding: 18px 14px 48px; }
+        .card { padding: 18px; }
+        .cols { grid-template-columns: 1fr; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Member 4 • Personal Viva Guide</span>
+        <h1>Noor Fatima</h1>
+        <p>Travel Blog, Editorial Services & Approach Journey</p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/team.html">← All Team Members</a>
+          <a class="btn btn-ghost" href="/docs.html">Full Project Docs</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="card">
+        <h2>1. Your Exact Folders &amp; Files</h2>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Files</h3>
+            <ul><li>frontend/src/pages/Blog.jsx — Live travel journal fetched from MongoDB with search bar & category filter pills</li><li>frontend/src/pages/BlogDetail.jsx — Clean article reading view with cover image, author, read time & formatted paragraphs</li><li>frontend/src/components/admin/AdminBlogEditor.jsx — Rich formatting toolbar (Heading, Bold, Bullet List, Quote, Write/Preview toggle) + cover photo upload</li><li>frontend/src/pages/Services.jsx — Interactive editorial split-screen services showcase with sticky live photo preview & Bento portfolio</li><li>frontend/src/pages/Approach.jsx & frontend/src/components/about/PakVistaProcess.jsx — Draggable 6-step trip planning journey & 3D-flipping Core Values</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Files</h3>
+            <ul><li>backend/models/blogModel.js — Mongoose Blog schema (id, title, category, author, readTime, date, image, excerpt, content)</li><li>backend/routes/adminRoutes.js — GET /api/blogs, POST /api/blogs, PUT /api/blogs/:id, DELETE /api/blogs/:id</li></ul>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>2. How Your Module Works (Data Flow)</h2>
+        <div class="flow">Blog.jsx fetches all articles from GET /api/blogs and filters them client-side by search keyword and category. In /dashboard -> Blog & Editor, a Super Admin or Content Editor can draft a new travel story using the formatting toolbar, preview it live, and publish it via POST /api/blogs — immediately making it readable at /blog and /blog/:id.</div>
+      </section>
+      <section class="card">
+        <h2>3. Live Demo Checklist (What to Show in Presentation)</h2>
+        <ol><li>Open https://pakvista.byzunash.com/services — hover different services to show the sticky live photo preview changing smoothly.</li><li>Open /approach — drag the 6-step process cards horizontally and hover the 3D-flipping Core Values cards.</li><li>Open /blog — search/filter articles and click one to open /blog/:id.</li><li>Open /dashboard (as Content Editor or Super Admin) -> Blog & Editor — show the formatting toolbar, Preview toggle, and publish a new post.</li></ol>
+      </section>
+      <section class="card">
+        <h2>4. Top Viva Questions &amp; Ready Answers</h2>
+        <div class="qa"><strong>Q: How does the Blog Editor support formatting without heavy libraries?</strong><p>A: AdminBlogEditor.jsx inserts clean markdown-style markers (headings, bold, bullet lists, quotes) and provides a Write/Preview toggle before saving to MongoDB.</p></div><div class="qa"><strong>Q: Who can create and delete blog posts?</strong><p>A: Both Super Admin and Content Editor can create/edit blogs (POST/PUT /api/blogs), while DELETE /api/blogs/:id is restricted to Super Admin.</p></div><div class="qa"><strong>Q: How does the draggable 6-step process work on /approach?</strong><p>A: PakVistaProcess.jsx uses pointer/mouse drag handlers on a horizontal scroll container with a custom floating Drag indicator.</p></div><div class="qa"><strong>Q: How does BlogDetail find the right article?</strong><p>A: It reads the :id slug from React Router useParams(), fetches /api/blogs, and matches the article by its unique id field.</p></div>
+      </section>
+      <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Noor Fatima</p>
+    </main>
+  </body>
+</html>
