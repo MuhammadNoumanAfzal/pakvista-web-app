@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PakVista — Local Machine Setup Guide</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+      .container { max-width: 900px; margin: 0 auto; }
+      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 10px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 660px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+      .step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #0284c7; color: #fff; font-size: 13px; font-weight: 800; margin-right: 10px; }
+      .card h2 { font-size: 19px; color: #050e26; display: flex; align-items: center; margin-bottom: 10px; }
+      .card p { font-size: 14px; color: #334155; margin-bottom: 12px; }
+      pre {
+        background: #050e26; color: #e2e8f0; padding: 14px 16px; border-radius: 12px;
+        overflow-x: auto; font-size: 13px; line-height: 1.6; margin-bottom: 10px;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .inline-code { background: #eef2ff; color: #1e40af; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; font-weight: 600; }
+      .note { background: #eff6ff; border-left: 4px solid #0284c7; padding: 12px 14px; border-radius: 8px; font-size: 13.5px; color: #1e3a8a; }
+      .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; }
+      table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13.5px; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+      th { background: #eff6ff; color: #050e26; font-size: 12px; text-transform: uppercase; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+      @media (max-width: 640px) {
+        .hero { padding: 32px 16px 38px; }
+        main { padding: 18px 14px 48px; }
+        .card { padding: 18px; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Developer Setup Guide</span>
+        <h1>Run PakVista Locally</h1>
+        <p>Follow these 5 quick steps to install requirements, add your <code>.env</code> files, and run both Backend &amp; Frontend on your laptop.</p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/team.html">Task Division ↗</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2><span class="step-num">1</span> Install Prerequisites</h2>
+        <p>Make sure you have <strong>Node.js (v18+ or v20+ LTS)</strong> and <strong>Git</strong> installed on your laptop:</p>
+        <p>
+          • Download Node.js: <a href="https://nodejs.org" target="_blank">https://nodejs.org</a><br />
+          • Download Git: <a href="https://git-scm.com" target="_blank">https://git-scm.com</a>
+        </p>
+        <p>Open Terminal / Command Prompt and verify both are installed:</p>
+        <pre><code>node -v
+npm -v
+git --version</code></pre>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">2</span> Clone the Repository</h2>
+        <pre><code>git clone https://github.com/MuhammadNoumanAfzal/pakvista-web-app.git
+cd pakvista-web-app</code></pre>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">3</span> Add the <code>.env</code> Files</h2>
+        <p>Paste the <span class="inline-code">.env</span> files shared by your Team Lead into these exact folders:</p>
+        <p><strong>1. Backend:</strong> <span class="inline-code">backend/.env</span></p>
+        <pre><code>PORT=5000
+MONGO_URI=&lt;paste your MongoDB Atlas URI here&gt;</code></pre>
+        <p><strong>2. Frontend:</strong> <span class="inline-code">frontend/.env</span></p>
+        <pre><code>VITE_API_URL=http://localhost:5000/api</code></pre>
+        <div class="note"><strong>Note:</strong> Never commit <code>.env</code> files to GitHub — they are already protected in <code>.gitignore</code>.</div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">4</span> Run the Backend Server (Terminal 1)</h2>
+        <pre><code>cd backend
+npm install
+npm run dev</code></pre>
+        <p>You should see: <span class="inline-code">Server running on http://localhost:5000</span> and <span class="inline-code">MongoDB connected</span>.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">5</span> Run the Frontend App (Terminal 2)</h2>
+        <p>Open a <strong>second</strong> terminal window in the project root:</p>
+        <pre><code>cd frontend
+npm install
+npm run dev</code></pre>
+        <p>Open the URL shown in your terminal (usually <span class="inline-code">http://localhost:5173</span>) in Chrome!</p>
+      </section>
+
+      <section class="card">
+        <h2>Admin Dashboard Login Credentials</h2>
+        <p>Open <span class="inline-code">http://localhost:5173/dashboard</span> and sign in with any of the 3 roles:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Super Admin</strong></td><td><span class="inline-code">admin@pakvista.com</span></td><td><span class="inline-code">admin123</span></td></tr>
+              <tr><td><strong>Tour Manager</strong></td><td><span class="inline-code">manager@pakvista.com</span></td><td><span class="inline-code">manager123</span></td></tr>
+              <tr><td><strong>Content Editor</strong></td><td><span class="inline-code">editor@pakvista.com</span></td><td><span class="inline-code">editor123</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="footer">PakVista — Travel &amp; Tourism • Local Setup Guide</p>
+    </main>
+  </body>
+</html>
