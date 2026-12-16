@@ -69,13 +69,23 @@
       }
       .item h3 { font-size: 15px; color: #0369a1; margin-bottom: 6px; }
       .item p { font-size: 13px; color: #334155; }
-      table { width: 100%; border-collapse: collapse; font-size: 13.5px; overflow: hidden; border-radius: 12px; }
+      .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+      table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; }
       th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
-      th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+      th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
       tr:last-child td { border-bottom: none; }
       code {
         background: #eef2ff; color: #1e40af; padding: 2px 7px;
-        border-radius: 6px; font-size: 12.5px; font-weight: 600;
+        border-radius: 6px; font-size: 12.5px; font-weight: 600; word-break: break-word;
+      }
+      @media (max-width: 640px) {
+        .hero { padding: 36px 16px 44px; }
+        main { padding: 20px 14px 48px; }
+        .card { padding: 18px; border-radius: 16px; }
+        .card h2 { font-size: 19px; }
+        .grid { grid-template-columns: 1fr; }
+        .links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
       }
       .role-pill {
         display: inline-block; padding: 3px 10px; border-radius: 999px;
@@ -109,6 +119,7 @@
       <section class="card">
         <h2>1. Tech Stack</h2>
         <p class="sub">Modern, fast, and cloud-hosted architecture</p>
+        <div class="table-wrap">
         <table>
           <thead>
             <tr><th>Layer</th><th>Technologies</th><th>Purpose</th></tr>
@@ -120,6 +131,7 @@
             <tr><td><strong>Hosting</strong></td><td>Hostinger Web Apps (Git Auto-Deploy)</td><td>Live subdomains for Frontend &amp; Backend</td></tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section class="card">
@@ -153,6 +165,7 @@
       <section class="card">
         <h2>4. Role-Based Authentication (3 Staff Roles)</h2>
         <p class="sub">Salted <code>scrypt</code> password hashing + HMAC-SHA256 Bearer tokens enforced on both backend and sidebar UI</p>
+        <div class="table-wrap">
         <table>
           <thead>
             <tr><th>Role</th><th>Email</th><th>Password</th><th>Access &amp; Permissions</th></tr>
@@ -178,6 +191,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <p class="footer">PakVista — Travel &amp; Tourism • Built with React, Node.js, Express &amp; MongoDB Atlas</p>
