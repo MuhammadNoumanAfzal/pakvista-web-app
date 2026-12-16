@@ -1,5 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { ToastProvider } from "./context/ToastContext";
+import { CartProvider } from "./context/CartContext";
+import CartDrawer from "./components/common/CartDrawer";
 import MainLayout from "./layout/MainLayout";
 import Home from "./pages/Home";
 import Packages from "./pages/Packages";
@@ -18,7 +20,9 @@ import Dashboard from "./pages/Dashboard";
 function App() {
   return (
     <ToastProvider>
-      <Routes>
+      <CartProvider>
+        <CartDrawer />
+        <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="packages" element={<Packages />} />
@@ -35,6 +39,7 @@ function App() {
         </Route>
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
+      </CartProvider>
     </ToastProvider>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Trash2, Save, Image as ImageIcon, Upload, X } from "lucide-react";
+import { Plus, Trash2, Save, Image as ImageIcon, Upload, X, Bold, List, Heading2, Eye } from "lucide-react";
 
 const CATEGORIES = [
   "Family Holidays",
@@ -29,6 +29,14 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
   });
 
   const [newHighlight, setNewHighlight] = useState("");
+  const [previewOverview, setPreviewOverview] = useState(false);
+
+  const insertOverviewFormat = (snippet) => {
+    setForm((prev) => ({
+      ...prev,
+      overview: prev.overview ? `${prev.overview}\n${snippet}` : snippet,
+    }));
+  };
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -255,9 +263,52 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
         </div>
       </div>
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-          Tour Overview
-        </label>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+            Tour Overview (Supports Bullet Points &amp; Formatting)
+          </label>
+          <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+            <button
+              type="button"
+              onClick={() => insertOverviewFormat("## Key Experience")}
+              title="Insert Heading"
+              className="p-1.5 rounded-md text-slate-600 hover:bg-white hover:text-emerald-700 cursor-pointer"
+            >
+              <Heading2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertOverviewFormat("**Important Highlight:** ")}
+              title="Insert Bold"
+              className="p-1.5 rounded-md text-slate-600 hover:bg-white hover:text-emerald-700 cursor-pointer"
+            >
+              <Bold className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertOverviewFormat("• ")}
+              title="Insert Bullet Point"
+              className="p-1.5 rounded-md text-slate-600 hover:bg-white hover:text-emerald-700 cursor-pointer"
+            >
+              <List className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreviewOverview((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                previewOverview ? "bg-emerald-600 text-white" : "text-slate-600 hover:bg-white"
+              }`}
+            >
+              <Eye className="w-3 h-3" />
+              {previewOverview ? "Edit" : "Preview"}
+            </button>
+          </div>
+        </div>
+        {previewOverview ? (
+          <div className="min-h-[96px] p-4 rounded-xl bg-slate-50 border border-emerald-200 text-sm text-slate-800 space-y-1.5 whitespace-pre-line">
+            {form.overview || "Nothing written yet..."}
+          </div>
+        ) : null}
         <textarea
           rows={3}
           value={form.overview}

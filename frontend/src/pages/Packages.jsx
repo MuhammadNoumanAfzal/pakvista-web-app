@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import {
   Clock,
   MapPin,
@@ -8,6 +9,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Search,
+  ShoppingBag,
   Compass,
   Sun,
   CloudSnow,
@@ -106,6 +108,7 @@ const guarantees = [
 ];
 
 function Packages() {
+  const { addToCart } = useCart();
   const [searchParams, setSearchParams] = useSearchParams();
   const [packages, setPackages] = useState(packagesData);
   const [selectedCategory, setSelectedCategory] = useState(
@@ -343,10 +346,20 @@ function Packages() {
                         </span>
                       </div>
 
-                      <Link to={`/packages/${pkg.id}`} className="btn-primary !py-2.5 !px-5">
-                        View Details
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => addToCart(pkg, 2)}
+                          title="Add to Trip Cart"
+                          className="p-2.5 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all cursor-pointer"
+                        >
+                          <ShoppingBag className="w-4 h-4" />
+                        </button>
+                        <Link to={`/packages/${pkg.id}`} className="btn-primary !py-2.5 !px-4">
+                          Details
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </article>
