@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PakVista — Detailed Viva &amp; Code Guide (All 5 Members)</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #38bdf8; color: #050e26; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .member-id { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
+  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
+  .pill-lead { background: #dcfce7; color: #166534; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
+  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+  .qa:last-child { margin-bottom: 0; }
+  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
+  .qa p { font-size: 13px; color: #334155; }
+  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-pill { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+  @media (max-width: 680px) {
+    .hero { padding: 32px 16px 38px; }
+    main { padding: 18px 14px 48px; }
+    .card { padding: 18px; border-radius: 16px; }
+    .cols { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Complete Viva &amp; Code Guide</span>
+        <h1>Detailed Guide for Everyone</h1>
+        <p>Exact folder paths, data flow, live demo steps, and Viva Q&amp;A for all 5 team members in one responsive page.</p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/team.html">← Task Division Table</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <div class="jump-bar">
+        <a class="jump-pill" href="#noor-gr">1. Noor Fatima (GR)</a><a class="jump-pill" href="#maryam">2. Maryam Fatima</a><a class="jump-pill" href="#eman">3. Eman Fatima</a><a class="jump-pill" href="#noor">4. Noor Fatima</a><a class="jump-pill" href="#shoaib">5. Shoaib</a>
+      </div>
+      <section id="noor-gr" class="card">
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">NF</div>
+            <div>
+              <h2>1. Noor Fatima (GR)</h2>
+              <p class="member-role">Tour Packages, Package Details, Categories, Role-Based Auth & Deployment</p>
+            </div>
+          </div>
+          <span class="pill pill-lead">Team Lead • 3 Frontend + 4 Backend</span>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/Packages.jsx — Live tour catalog with search, category/duration filters, price sorting, seasonal calendar & budget estimator</li><li>frontend/src/pages/PackageDetail.jsx — Multi-photo slider, quick specs, bullet-point overview, day-by-day itinerary & Included/Excluded lists</li><li>frontend/src/components/admin/AdminLogin.jsx — Real MongoDB-backed Admin Login screen</li><li>frontend/src/components/admin/AdminPackagesTable.jsx & AdminPackageForm.jsx — Multi-image upload, bullet-point overview toolbar, daily routine builder & Included/Excluded editors</li><li>frontend/src/components/admin/AdminCategoriesManager.jsx — Add/Delete custom travel categories with cover photos</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/config/db.js — Connects Express to MongoDB Atlas via MONGO_URI</li><li>backend/models/adminModel.js — Mongoose Admin schema with salted scrypt password hashing</li><li>backend/middleware/authMiddleware.js — requireAuth & requireRole middleware verifying HMAC-SHA256 Bearer tokens</li><li>backend/models/packageModel.js, controllers/packageController.js, routes/packageRoutes.js — Full Packages CRUD API (/api/packages)</li><li>backend/models/categoryModel.js & routes/adminRoutes.js — Categories CRUD API (/api/categories) & /api/auth/login</li></ul>
+          </div>
+        </div>
+        <div class="flow"><strong>How Your Module Works:</strong> When an admin logs in on /dashboard, AdminLogin.jsx sends POST /api/auth/login. The backend verifies the salted scrypt hash in MongoDB and returns a signed HMAC-SHA256 Bearer token + role. Packages.jsx fetches live tours from GET /api/packages and filters via URL params (?q=...&category=...&duration=...). Creating or updating a package or category in /dashboard saves directly to MongoDB Atlas and updates the live website immediately.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com/packages — show live search, category/duration filters, price sorting & Custom Budget Estimator.</li><li>Click any tour card to open /packages/:id — show the multi-image gallery, bullet-point daily itinerary & Included/Excluded lists.</li><li>Open /dashboard — sign in as Super Admin (admin@pakvista.com / admin123), add a Category, and publish a Package with multiple photos.</li><li>Sign out and sign in as Content Editor (editor@pakvista.com / editor123) to prove Role-Based Access Control hides Packages & Revenue.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How are passwords stored securely in MongoDB?</strong><p>A: Passwords are never stored in plain text. adminModel.js generates a random 16-byte salt and hashes passwords using Node crypto.scryptSync (64-byte key), verified with crypto.timingSafeEqual.</p></div><div class="qa"><strong>Q: How does Role-Based Authentication work?</strong><p>A: On login, the server signs a Bearer token with HMAC-SHA256 containing the user role. Protected routes run requireAuth and requireRole(...), returning 401 if unauthenticated or 403 if the role is not permitted.</p></div><div class="qa"><strong>Q: How are multiple images uploaded?</strong><p>A: AdminPackageForm.jsx uses the browser FileReader API with <input type="file" multiple /> to convert selected images to Base64 data URLs stored in MongoDB's gallery array.</p></div><div class="qa"><strong>Q: How do Home search filters work with /packages?</strong><p>A: SearchBar.jsx passes URLSearchParams (?q=...&duration=...) to /packages. Packages.jsx reads them via useSearchParams(), filters live packages, and smooth-scrolls to #packages-results.</p></div>
+          </div>
+        </div>
+      </section><section id="maryam" class="card">
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">MF</div>
+            <div>
+              <h2>2. Maryam Fatima</h2>
+              <p class="member-role">Home Experience, Navigation, Overview Trajectory Chart & Reviews</p>
+            </div>
+          </div>
+          <span class="pill ">3 Frontend + 2 Backend</span>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/Home.jsx — Main landing page assembling all Home sections</li><li>frontend/src/components/home/HeroSection.jsx & SearchBar.jsx — Auto-sliding Northern Pakistan hero & floating search bar</li><li>frontend/src/components/home/PackageCategories.jsx & FeaturedPackages.jsx — Live category carousel & signature tours</li><li>frontend/src/components/common/Navbar.jsx & Footer.jsx — Floating glass navbar, Dark/Light toggle & animated footer</li><li>frontend/src/pages/Reviews.jsx — Public approved reviews + review submission form</li><li>frontend/src/components/admin/AdminAnalytics.jsx — Interactive SVG Revenue & Bookings Trajectory Line/Area Chart</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/homeModel.js, controllers/homeController.js, routes/homeRoutes.js — Home API endpoints</li><li>backend/models/reviewModel.js & backend/routes/adminRoutes.js — GET / POST / PATCH / DELETE /api/reviews</li></ul>
+          </div>
+        </div>
+        <div class="flow"><strong>How Your Module Works:</strong> Home.jsx loads live categories and featured packages from MongoDB Atlas and connects the floating Search Bar to /packages. On /reviews, visitors read approved reviews (GET /api/reviews?status=Approved) and submit new reviews (POST /api/reviews) which start as Pending until approved in Admin Dashboard. AdminAnalytics.jsx renders a smooth SVG Trajectory Chart with hover tooltips.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com — show the Hero Slider, Dark/Light mode toggle, Search Bar & live Categories carousel.</li><li>Open /reviews — submit a new traveler review and show it queues as Pending.</li><li>Open /dashboard — hover the interactive SVG Trajectory Chart to show live tooltips, then approve the review under Reviews.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How does the Dark/Light mode toggle work?</strong><p>A: Navbar.jsx toggles the .dark class on document.documentElement and persists the choice in localStorage, while Tailwind CSS v4 @custom-variant dark styles every section.</p></div><div class="qa"><strong>Q: How does Review Moderation protect the website?</strong><p>A: New reviews submitted via POST /api/reviews default to status Pending. The public /reviews page only fetches ?status=Approved until an admin approves them.</p></div><div class="qa"><strong>Q: How is the Trajectory Chart built?</strong><p>A: AdminAnalytics.jsx uses pure responsive SVG cubic-bezier paths with a gradient area fill, dual Y-axes, and interactive hover tooltips.</p></div>
+          </div>
+        </div>
+      </section><section id="eman" class="card">
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">EF</div>
+            <div>
+              <h2>3. Eman Fatima</h2>
+              <p class="member-role">Bookings, Financial Revenue & Live Notification Center</p>
+            </div>
+          </div>
+          <span class="pill ">3 Frontend + 2 Backend</span>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/PackageDetail.jsx — Live Tour Booking Form (Name, Email, Phone, Date, Pickup Time Slot, Guests, live PKR total)</li><li>frontend/src/pages/Dashboard.jsx — Bookings table, status filters, search, status updater & Live Header Notification Bell</li><li>frontend/src/components/admin/AdminBookingDetail.jsx — Detailed Booking Receipt view for any reservation</li><li>frontend/src/components/admin/AdminRevenueView.jsx — Financial Revenue KPIs and revenue-by-package breakdown</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/bookingModel.js — Mongoose Booking schema (id, traveler, email, phone, packageName, date, pickupTime, guests, amount, status)</li><li>backend/routes/adminRoutes.js — GET / POST / PATCH /api/bookings & live GET /api/analytics revenue aggregation</li></ul>
+          </div>
+        </div>
+        <div class="flow"><strong>How Your Module Works:</strong> Submitting the Booking Form on /packages/:id sends POST /api/bookings, saving a Pending booking in MongoDB Atlas. The Admin Notification Bell immediately increments its unread badge. Updating a booking to Confirmed via PATCH /api/bookings/:id updates GET /api/analytics in real time, shifting revenue from Pending to Confirmed.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open any tour on /packages/:id — fill out the Booking Form and submit to see the live Toast confirmation.</li><li>Open /dashboard — click the Notification Bell in the top header to view the new Pending Booking alert.</li><li>Click the notification to jump to Bookings, open the Booking Receipt, and mark it Confirmed.</li><li>Open the Revenue tab to show updated Confirmed Revenue and KPIs.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How is total booking amount calculated?</strong><p>A: It multiplies pricePerPerson by the selected guest count in real time and saves both values in MongoDB.</p></div><div class="qa"><strong>Q: How does the Live Notification Bell work?</strong><p>A: Dashboard.jsx aggregates live Pending bookings, Open inquiries, and Pending reviews into a dropdown with 1-click navigation.</p></div><div class="qa"><strong>Q: How does GET /api/analytics calculate revenue?</strong><p>A: It queries MongoDB bookings, excludes Cancelled ones for totalRevenue, sums Confirmed + Completed for confirmedRevenue, and sums Pending for pendingRevenue.</p></div>
+          </div>
+        </div>
+      </section><section id="noor" class="card">
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">NF</div>
+            <div>
+              <h2>4. Noor Fatima</h2>
+              <p class="member-role">Travel Blog, Editorial Services & Approach Journey</p>
+            </div>
+          </div>
+          <span class="pill ">4 Frontend + 1 Backend</span>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/Blog.jsx — Live travel journal fetched from MongoDB with search bar & category filter pills</li><li>frontend/src/pages/BlogDetail.jsx — Clean article reading view with cover image, author, read time & formatted paragraphs</li><li>frontend/src/components/admin/AdminBlogEditor.jsx — Rich formatting toolbar (Heading, Bold, Bullet List, Quote, Write/Preview) + cover upload</li><li>frontend/src/pages/Services.jsx — Interactive split-screen services showcase with sticky live photo preview & Bento portfolio</li><li>frontend/src/pages/Approach.jsx & frontend/src/components/about/PakVistaProcess.jsx — Draggable 6-step process & 3D Core Values</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/blogModel.js — Mongoose Blog schema (id, title, category, author, readTime, date, image, excerpt, content)</li><li>backend/routes/adminRoutes.js — GET / POST / PUT / DELETE /api/blogs</li></ul>
+          </div>
+        </div>
+        <div class="flow"><strong>How Your Module Works:</strong> Blog.jsx fetches live articles from GET /api/blogs with instant search and category filtering. In /dashboard -> Blog & Editor, a Super Admin or Content Editor drafts formatted posts with live Preview and publishes them via POST /api/blogs to MongoDB Atlas.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com/services — hover services to show the sticky live photo preview.</li><li>Open /approach — drag the 6-step process cards horizontally and hover the 3D-flipping Core Values cards.</li><li>Open /blog — search/filter articles and open /blog/:id.</li><li>Open /dashboard -> Blog & Editor — show the formatting toolbar, Preview toggle, and publish a post.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How does the Blog Editor format text?</strong><p>A: AdminBlogEditor.jsx inserts clean formatting markers (headings, bold, lists, quotes) and includes a live Write/Preview toggle before saving to MongoDB.</p></div><div class="qa"><strong>Q: Who can create vs. delete blog posts?</strong><p>A: Super Admin and Content Editor can create/edit blogs (POST/PUT /api/blogs), while DELETE /api/blogs/:id is restricted to Super Admin.</p></div><div class="qa"><strong>Q: How does BlogDetail load the right article?</strong><p>A: It reads the :id slug from React Router useParams(), fetches /api/blogs, and matches the article by id.</p></div>
+          </div>
+        </div>
+      </section><section id="shoaib" class="card">
+        <div class="member-head">
+          <div class="member-id">
+            <div class="avatar">SH</div>
+            <div>
+              <h2>5. Shoaib</h2>
+              <p class="member-role">About Us, Contact Concierge, Support FAQ & Inquiries</p>
+            </div>
+          </div>
+          <span class="pill ">4 Frontend + 1 Backend</span>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <h3>Frontend Folders &amp; Files</h3>
+            <ul><li>frontend/src/pages/About.jsx — Assembles AboutHero, OurStory, MissionVision (3D cards), ScrollStats & TeamSection</li><li>frontend/src/components/about/TeamSection.jsx & ScrollStats.jsx — Interactive team bio slide-over drawer & scroll-driven stats</li><li>frontend/src/pages/Contact.jsx — Split luxury concierge contact page with live inquiry form</li><li>frontend/src/pages/Support.jsx & PrivacyPolicy.jsx — Categorized FAQ accordion & sticky Table-of-Contents privacy policy</li><li>frontend/src/context/ToastContext.jsx — Global toast notification system across all forms & admin actions</li><li>frontend/src/pages/Dashboard.jsx (Inquiries tab) — Admin Contact Responses manager to Resolve/Reopen or Delete inquiries</li></ul>
+          </div>
+          <div class="box">
+            <h3>Backend Folders &amp; Files</h3>
+            <ul><li>backend/models/inquiryModel.js — Mongoose Inquiry schema (id, name, email, phone, tripType, destination, message, status)</li><li>backend/routes/adminRoutes.js — GET / POST / PATCH / DELETE /api/inquiries</li></ul>
+          </div>
+        </div>
+        <div class="flow"><strong>How Your Module Works:</strong> Submitting the Contact form on /contact sends POST /api/inquiries, saving the message in MongoDB Atlas with status "Open" and showing a global Toast alert via ToastContext. In /dashboard -> Contact Responses (and the Notification Bell), staff can resolve or delete inquiries.</div>
+        <div class="cols">
+          <div class="box">
+            <h3>Live Demo Checklist</h3>
+            <ol><li>Open https://pakvista.byzunash.com/about — scroll through Our Story, 3D Core Values, Scroll Stats, and open a team bio drawer.</li><li>Open /support — expand FAQ accordion items and switch categories.</li><li>Open /contact — submit a custom trip inquiry and show the global Toast notification.</li><li>Open /dashboard -> Contact Responses — show the new inquiry live and click Resolve.</li></ol>
+          </div>
+          <div class="box">
+            <h3>Top Viva Q&amp;A</h3>
+            <div class="qa"><strong>Q: How does ToastContext work?</strong><p>A: ToastProvider wraps the app in App.jsx and exposes useToast() so any component can trigger animated success/error/info notifications.</p></div><div class="qa"><strong>Q: How are Contact form inquiries stored?</strong><p>A: POST /api/inquiries saves name, email, phone, tripType, destination, and message into MongoDB with default status "Open".</p></div><div class="qa"><strong>Q: How does the Team Bio Drawer work on /about?</strong><p>A: Clicking a team card updates selectedMember state in TeamSection.jsx, opening a slide-over drawer with full biography details.</p></div>
+          </div>
+        </div>
+      </section>
+      <p class="footer">PakVista — Travel &amp; Tourism • Detailed Viva &amp; Code Guide</p>
+    </main>
+  </body>
+</html>

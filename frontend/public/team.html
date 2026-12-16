@@ -3,270 +3,123 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PakVista — Team Roles &amp; Responsibilities</title>
+    <title>PakVista — Team Task Division</title>
     <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body {
-        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-        background: #f4f7fb;
-        color: #0f172a;
-        line-height: 1.65;
-      }
-      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
-      .hero {
-        background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%);
-        color: #fff;
-        padding: 48px 20px 54px;
-      }
-      .container { max-width: 980px; margin: 0 auto; }
-      .badge {
-        display: inline-block; padding: 6px 14px; border-radius: 999px;
-        background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35);
-        color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-        text-transform: uppercase; margin-bottom: 12px;
-      }
-      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
-      .hero p { max-width: 660px; color: #dbeafe; font-size: 15px; }
-      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 9px 16px; border-radius: 999px; text-decoration: none;
-        font-size: 13px; font-weight: 700; transition: transform 0.2s ease;
-      }
-      .btn:hover { transform: translateY(-2px); }
-      .btn-primary { background: #38bdf8; color: #050e26; }
-      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-      main { padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
-      .member-card {
-        background: #fff; border: 1px solid #e2e8f0; border-radius: 20px;
-        padding: 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      }
-      .member-head {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-        gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0;
-      }
-      .member-id { display: flex; align-items: center; gap: 14px; }
-      .avatar {
-        width: 46px; height: 46px; border-radius: 14px;
-        background: linear-gradient(135deg, #0284c7, #050e26);
-        color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px;
-        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      }
-      .member-head h2 { font-size: 20px; color: #050e26; line-height: 1.2; }
-      .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
-      .pill {
-        padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-        background: #eff6ff; color: #1d4ed8; white-space: nowrap;
-      }
-      .pill-lead { background: #dcfce7; color: #166534; }
-      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .box {
-        background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;
-      }
-      .box h3 {
-        font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
-        color: #050e26; margin-bottom: 10px;
-      }
-      .box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #334155; }
-      code {
-        background: #eef2ff; color: #1e40af; padding: 1px 6px;
-        border-radius: 5px; font-size: 12px; font-weight: 600; word-break: break-word;
-      }
-      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
-      @media (max-width: 680px) {
-        .hero { padding: 34px 16px 40px; }
-        main { padding: 20px 14px 48px; }
-        .member-card { padding: 18px; }
-        .cols { grid-template-columns: 1fr; }
-        .nav-links { flex-direction: column; }
-        .btn { width: 100%; justify-content: center; }
-      }
-    </style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+  .container { max-width: 980px; margin: 0 auto; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #38bdf8; color: #050e26; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+  .member-id { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
+  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
+  .pill-lead { background: #dcfce7; color: #166534; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
+  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
+  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+  .qa:last-child { margin-bottom: 0; }
+  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
+  .qa p { font-size: 13px; color: #334155; }
+  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-pill { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+  @media (max-width: 680px) {
+    .hero { padding: 32px 16px 38px; }
+    main { padding: 18px 14px 48px; }
+    .card { padding: 18px; border-radius: 16px; }
+    .cols { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
   </head>
   <body>
     <header class="hero">
       <div class="container">
-        <span class="badge">5-Member Team Breakdown</span>
-        <h1>PakVista — Who Built What</h1>
-        <p>
-          Clear, equal breakdown of Frontend screens, Backend APIs, and MongoDB modules assigned to
-          each of the 5 team members for presentation and viva preparation.
-        </p>
+        <span class="badge">5-Member Task Division</span>
+        <h1>PakVista — Team Task Division</h1>
+        <p>Balanced Frontend &amp; Backend task allocation across all 5 team members for presentation and viva.</p>
         <div class="nav-links">
-          <a class="btn btn-primary" href="/docs.html">Full Project Docs ↗</a>
+          <a class="btn btn-primary" href="/details.html">Open Detailed Guide for Everyone ↗</a>
+          <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
           <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
-          <a class="btn btn-ghost" href="https://pakvista.byzunash.com/dashboard" target="_blank">Admin Dashboard ↗</a>
         </div>
       </div>
     </header>
-
     <main class="container">
-      <!-- Member 1 -->
-      <article class="member-card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">NF</div>
-            <div>
-              <h2>1. Noor Fatima (GR)</h2>
-              <p class="member-role">Home Experience, MongoDB Setup, Role-Based Auth &amp; Reviews</p>
-            </div>
-          </div>
-          <span class="pill pill-lead">Team Lead • 3 Frontend + 3 Backend</span>
+      <section class="card">
+        <h2>Task Division Summary</h2>
+        <p class="sub">Every member owns both Frontend UI screens and Backend MongoDB APIs</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Member</th><th>Frontend (Pages / UI)</th><th>Backend (Models / APIs)</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><strong>Noor Fatima (GR)</strong><br /><span class="pill pill-lead">Team Lead • 3 Frontend + 4 Backend</span></td>
+                <td>Packages Page (Search/Filters/Estimator), Package Detail (Multi-Photo Slider & Itinerary), Admin Login, Admin Packages & Categories Manager</td>
+                <td>MongoDB Atlas Connection, Role-Based Auth (scrypt + Bearer Tokens), Packages CRUD API, Categories CRUD API & Hostinger Deployment</td>
+                <td><a class="jump-pill" href="/details.html#noor-gr">View Guide</a></td>
+              </tr><tr>
+                <td><strong>2</strong></td>
+                <td><strong>Maryam Fatima</strong><br /><span class="pill ">3 Frontend + 2 Backend</span></td>
+                <td>Home Page (Hero Slider, Search Bar, Navbar, Footer), Public Reviews Page, Admin Overview Trajectory Chart & Reviews Moderation</td>
+                <td>Home API (/api), Reviews CRUD & Moderation API (/api/reviews)</td>
+                <td><a class="jump-pill" href="/details.html#maryam">View Guide</a></td>
+              </tr><tr>
+                <td><strong>3</strong></td>
+                <td><strong>Eman Fatima</strong><br /><span class="pill ">3 Frontend + 2 Backend</span></td>
+                <td>Live Tour Booking Form, Admin Bookings Table & Receipt View, Financial Revenue View & Live Notification Bell</td>
+                <td>Bookings API (/api/bookings) & Live Analytics Aggregation API (/api/analytics)</td>
+                <td><a class="jump-pill" href="/details.html#eman">View Guide</a></td>
+              </tr><tr>
+                <td><strong>4</strong></td>
+                <td><strong>Noor Fatima</strong><br /><span class="pill ">4 Frontend + 1 Backend</span></td>
+                <td>Blog Page, Blog Detail Reader, Services Page, Approach Page (6-Step Process) & Admin Blog Rich Editor</td>
+                <td>Blogs CRUD API (/api/blogs)</td>
+                <td><a class="jump-pill" href="/details.html#noor">View Guide</a></td>
+              </tr><tr>
+                <td><strong>5</strong></td>
+                <td><strong>Shoaib</strong><br /><span class="pill ">4 Frontend + 1 Backend</span></td>
+                <td>About Page (Team Bio Drawers), Contact Page, Support FAQ, Privacy Policy, Global Toasts & Admin Contact Responses</td>
+                <td>Inquiries CRUD API (/api/inquiries)</td>
+                <td><a class="jump-pill" href="/details.html#shoaib">View Guide</a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Work</h3>
-            <ul>
-              <li><strong>Home Page (<code>/</code>):</strong> Full-screen Northern Pakistan hero slider, floating search bar, travel style carousel, featured packages, and CTA banner.</li>
-              <li><strong>Navigation &amp; Theme:</strong> Floating glass Navbar with Dark/Light mode toggle, smooth Lenis scrolling, and animated Footer.</li>
-              <li><strong>Admin Login &amp; Overview:</strong> Secure login screen + Interactive SVG Revenue &amp; Bookings Trajectory Chart.</li>
-              <li><strong>Reviews Page (<code>/reviews</code>):</strong> Public approved testimonials + review submission form &amp; Admin moderation.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Backend &amp; Deployment</h3>
-            <ul>
-              <li><strong>MongoDB Atlas Setup:</strong> Database connection (<code>db.js</code>) and automated one-time collection seeder (<code>seedDB.js</code>).</li>
-              <li><strong>Role-Based Authentication:</strong> <code>Admin</code> model with salted <code>scrypt</code> password hashing, HMAC-SHA256 Bearer tokens, and <code>requireAuth</code> / <code>requireRole</code> middleware for 3 roles.</li>
-              <li><strong>Reviews API:</strong> <code>GET / POST / PATCH / DELETE /api/reviews</code>.</li>
-              <li><strong>Live Hosting:</strong> Deployed Frontend &amp; Backend on Hostinger subdomains.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- Member 2 -->
-      <article class="member-card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">MF</div>
-            <div>
-              <h2>2. Maryam Fatima</h2>
-              <p class="member-role">Tour Packages, Package Details &amp; Categories Module</p>
-            </div>
-          </div>
-          <span class="pill">3 Frontend + 2 Backend</span>
-        </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Work</h3>
-            <ul>
-              <li><strong>Packages Page (<code>/packages</code>):</strong> Live tour catalog with keyword search, category &amp; duration filters, price/rating sorting, seasonal calendar, and custom budget estimator.</li>
-              <li><strong>Package Detail (<code>/packages/:id</code>):</strong> Auto-playing multi-photo slider, bullet-point overview, day-by-day itinerary, and What's Included / Not Included lists.</li>
-              <li><strong>Admin Packages &amp; Categories:</strong> Package table, rich Package Form (multi-image upload + bullet routine editor), and Categories Manager.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Backend &amp; Database</h3>
-            <ul>
-              <li><strong>Packages Module:</strong> <code>Package</code> Mongoose schema, controller, and full CRUD APIs (<code>GET / POST / PUT / DELETE /api/packages</code>).</li>
-              <li><strong>Categories Module:</strong> <code>Category</code> Mongoose schema and CRUD APIs (<code>GET / POST / DELETE /api/categories</code>) synced live to the Home carousel and Package Form.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- Member 3 -->
-      <article class="member-card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">EF</div>
-            <div>
-              <h2>3. Eman Fatima</h2>
-              <p class="member-role">Bookings, Financial Revenue &amp; Live Notification Center</p>
-            </div>
-          </div>
-          <span class="pill">3 Frontend + 2 Backend</span>
-        </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Work</h3>
-            <ul>
-              <li><strong>Live Booking Form:</strong> Interactive traveler reservation form on Package Detail (date, pickup slot, guests, live PKR total).</li>
-              <li><strong>Admin Bookings &amp; Receipts:</strong> Filterable bookings table, live status updater (Pending / Confirmed / Completed / Cancelled), and printable Booking Detail Receipt.</li>
-              <li><strong>Revenue &amp; Notification Bell:</strong> Financial Revenue dashboard (<code>AdminRevenueView</code>) and live header Notification Bell for pending bookings, inquiries, and reviews.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Backend &amp; Database</h3>
-            <ul>
-              <li><strong>Bookings Module:</strong> <code>Booking</code> Mongoose model and APIs (<code>GET / POST / PATCH /api/bookings</code>).</li>
-              <li><strong>Analytics Engine:</strong> Live <code>GET /api/analytics</code> endpoint calculating total revenue, confirmed vs. pending revenue, average booking value, and monthly metrics.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- Member 4 -->
-      <article class="member-card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">NF</div>
-            <div>
-              <h2>4. Noor Fatima</h2>
-              <p class="member-role">Travel Blog, Editorial Services &amp; Approach Journey</p>
-            </div>
-          </div>
-          <span class="pill">4 Frontend + 1 Backend</span>
-        </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Work</h3>
-            <ul>
-              <li><strong>Blog &amp; Reader (<code>/blog</code>, <code>/blog/:id</code>):</strong> Live travel guides fetched from MongoDB with search, category tabs, and formatted article reading view.</li>
-              <li><strong>Admin Blog Editor:</strong> Rich formatting toolbar (Headings, Bold, Lists, Quotes, Write/Preview toggle) and cover photo upload.</li>
-              <li><strong>Services (<code>/services</code>):</strong> Interactive split-screen services showcase with sticky live photo preview &amp; Bento portfolio.</li>
-              <li><strong>Approach (<code>/approach</code>):</strong> Draggable 6-step trip planning process &amp; 3D-flipping core values.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Backend &amp; Database</h3>
-            <ul>
-              <li><strong>Blogs Module:</strong> <code>Blog</code> Mongoose model and full CRUD APIs (<code>GET / POST / PUT / DELETE /api/blogs</code>) with role-based permissions for Super Admin &amp; Content Editor.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- Member 5 -->
-      <article class="member-card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">SH</div>
-            <div>
-              <h2>5. Shoaib</h2>
-              <p class="member-role">About Us, Contact Concierge, Support FAQ &amp; Inquiries</p>
-            </div>
-          </div>
-          <span class="pill">4 Frontend + 1 Backend</span>
-        </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Work</h3>
-            <ul>
-              <li><strong>About Page (<code>/about</code>):</strong> PakVista's story, 3D core values, scroll-driven impact stats, and Team Grid with slide-over bio drawers.</li>
-              <li><strong>Contact Page (<code>/contact</code>):</strong> Luxury concierge inquiry form connected directly to MongoDB Atlas.</li>
-              <li><strong>Support &amp; Legal (<code>/support</code>, <code>/privacy-policy</code>):</strong> Categorized FAQ accordion and sticky-TOC privacy policy.</li>
-              <li><strong>Global Toasts &amp; Admin Inquiries:</strong> App-wide toast alerts (<code>ToastContext</code>) and Admin Contact Responses manager.</li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Backend &amp; Database</h3>
-            <ul>
-              <li><strong>Inquiries Module:</strong> <code>Inquiry</code> Mongoose model and full CRUD APIs (<code>GET / POST / PATCH / DELETE /api/inquiries</code>) to store, resolve/reopen, and delete customer messages.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <p class="footer">PakVista — Travel &amp; Tourism • 5-Member Team Breakdown</p>
+      </section>
+      <p class="footer">PakVista — Travel &amp; Tourism • Task Division</p>
     </main>
   </body>
 </html>
