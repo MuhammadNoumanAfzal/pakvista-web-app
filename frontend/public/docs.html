@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PakVista — Project Documentation & Overview</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        background: #f4f7fb;
+        color: #0f172a;
+        line-height: 1.65;
+      }
+      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero {
+        background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%);
+        color: #fff;
+        padding: 56px 24px 64px;
+      }
+      .container { max-width: 1000px; margin: 0 auto; }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.18);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7dd3fc;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+      .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
+      .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 18px; border-radius: 999px;
+        text-decoration: none; font-size: 13px; font-weight: 700;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 36px 24px 72px; }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      }
+      .card h2 { font-size: 22px; color: #050e26; margin-bottom: 6px; }
+      .sub { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+      .item {
+        padding: 16px; border-radius: 14px;
+        background: #f8fafc; border: 1px solid #e2e8f0;
+      }
+      .item h3 { font-size: 15px; color: #0369a1; margin-bottom: 6px; }
+      .item p { font-size: 13px; color: #334155; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; overflow: hidden; border-radius: 12px; }
+      th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
+      th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+      tr:last-child td { border-bottom: none; }
+      code {
+        background: #eef2ff; color: #1e40af; padding: 2px 7px;
+        border-radius: 6px; font-size: 12.5px; font-weight: 600;
+      }
+      .role-pill {
+        display: inline-block; padding: 3px 10px; border-radius: 999px;
+        font-size: 11.5px; font-weight: 700;
+      }
+      .r-admin { background: #dcfce7; color: #166534; }
+      .r-manager { background: #e0f2fe; color: #075985; }
+      .r-editor { background: #fef3c7; color: #92400e; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Project Overview &amp; Guide</span>
+        <h1>PakVista — Travel &amp; Tourism</h1>
+        <p>
+          A full-stack MERN web application for curated Northern Pakistan tours (Hunza, Skardu,
+          Fairy Meadows, Swat, Neelum Valley &amp; Naran) with a live MongoDB Atlas backend and a
+          Role-Based Admin Dashboard.
+        </p>
+        <div class="links">
+          <a class="btn btn-primary" href="https://pakvista.byzunash.com" target="_blank">Open Live Website ↗</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com/dashboard" target="_blank">Open Admin Dashboard ↗</a>
+          <a class="btn btn-ghost" href="https://api.byzunash.com/api/packages" target="_blank">Live API JSON ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>1. Tech Stack</h2>
+        <p class="sub">Modern, fast, and cloud-hosted architecture</p>
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Technologies</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Frontend</strong></td><td>React 19, Vite 8, Tailwind CSS 4, React Router 7, Lenis</td><td>Responsive public website &amp; Admin Dashboard UI</td></tr>
+            <tr><td><strong>Backend</strong></td><td>Node.js, Express 5, REST MVC, Node <code>crypto</code></td><td>APIs, authentication, and role-based access control</td></tr>
+            <tr><td><strong>Database</strong></td><td>MongoDB Atlas (Cloud) + Mongoose 9</td><td>Permanent cloud storage for all app data</td></tr>
+            <tr><td><strong>Hosting</strong></td><td>Hostinger Web Apps (Git Auto-Deploy)</td><td>Live subdomains for Frontend &amp; Backend</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>2. Frontend Pages (What Visitors See)</h2>
+        <p class="sub">Every page is responsive, animated, and connected to live MongoDB data</p>
+        <div class="grid">
+          <div class="item"><h3>Home (<code>/</code>)</h3><p>Full-screen Northern Pakistan hero slider, working search bar, live travel categories, featured tours, reviews, and animated footer.</p></div>
+          <div class="item"><h3>Packages (<code>/packages</code>)</h3><p>Live tour catalog with search, category &amp; duration filters, price sorting, seasonal calendar, and custom budget estimator.</p></div>
+          <div class="item"><h3>Package Detail (<code>/packages/:id</code>)</h3><p>Multi-photo slider, bullet-point overview, day-by-day itinerary, What's Included / Not Included lists, and live Booking Form.</p></div>
+          <div class="item"><h3>Services &amp; Approach</h3><p>Editorial split-screen services showcase, draggable 6-step trip planning process, and 3D-flipping core values cards.</p></div>
+          <div class="item"><h3>About Us (<code>/about</code>)</h3><p>PakVista's story, scroll-driven traveler stats, and team profiles with interactive bio drawers.</p></div>
+          <div class="item"><h3>Blog &amp; Reviews</h3><p>Live travel guides (<code>/blog</code>) with search/filters, plus approved customer reviews (<code>/reviews</code>) with a public submission form.</p></div>
+          <div class="item"><h3>Contact, Support &amp; Privacy</h3><p>Contact form saved to MongoDB (<code>/contact</code>), categorized FAQ accordion (<code>/support</code>), and privacy policy.</p></div>
+          <div class="item"><h3>Admin Dashboard (<code>/dashboard</code>)</h3><p>Standalone Emerald &amp; White panel with interactive Trajectory Chart, Notification Bell, CRUD managers, and Role-Based Login.</p></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Backend Modules &amp; APIs</h2>
+        <p class="sub">All endpoints are live at <code>https://api.byzunash.com/api</code> and persisted in MongoDB Atlas</p>
+        <div class="grid">
+          <div class="item"><h3>Packages (<code>/packages</code>)</h3><p>Full CRUD for tour packages including pricing, multi-image galleries, highlights, inclusions, exclusions, and daily itineraries.</p></div>
+          <div class="item"><h3>Categories (<code>/categories</code>)</h3><p>Dynamic travel categories synced live between the Admin Dashboard, Package Form dropdown, and Home carousel.</p></div>
+          <div class="item"><h3>Bookings (<code>/bookings</code>)</h3><p>Saves customer reservations from the website and lets admins update status (Pending, Confirmed, Completed, Cancelled).</p></div>
+          <div class="item"><h3>Inquiries (<code>/inquiries</code>)</h3><p>Stores custom trip messages from the Contact page and lets staff resolve, reopen, or delete them.</p></div>
+          <div class="item"><h3>Reviews (<code>/reviews</code>)</h3><p>Accepts public reviews as Pending; admins approve or reject them before they appear on the live website.</p></div>
+          <div class="item"><h3>Blogs &amp; Analytics</h3><p>Full CRUD for travel articles (<code>/blogs</code>) plus live revenue, booking counts, and trajectory metrics (<code>/analytics</code>).</p></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Role-Based Authentication (3 Staff Roles)</h2>
+        <p class="sub">Salted <code>scrypt</code> password hashing + HMAC-SHA256 Bearer tokens enforced on both backend and sidebar UI</p>
+        <table>
+          <thead>
+            <tr><th>Role</th><th>Email</th><th>Password</th><th>Access &amp; Permissions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="role-pill r-admin">Super Admin</span></td>
+              <td><code>admin@pakvista.com</code></td>
+              <td><code>admin123</code></td>
+              <td>Full access to all modules, Financial Revenue, Notification Bell, and Delete actions</td>
+            </tr>
+            <tr>
+              <td><span class="role-pill r-manager">Tour Manager</span></td>
+              <td><code>manager@pakvista.com</code></td>
+              <td><code>manager123</code></td>
+              <td>Overview, Packages (Add/Edit), Categories, Bookings, Contact Responses</td>
+            </tr>
+            <tr>
+              <td><span class="role-pill r-editor">Content Editor</span></td>
+              <td><code>editor@pakvista.com</code></td>
+              <td><code>editor123</code></td>
+              <td>Overview, Blog &amp; Editor (Create/Edit), Reviews Moderation</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="footer">PakVista — Travel &amp; Tourism • Built with React, Node.js, Express &amp; MongoDB Atlas</p>
+    </main>
+  </body>
+</html>
