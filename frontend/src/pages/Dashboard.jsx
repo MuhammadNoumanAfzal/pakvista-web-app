@@ -158,11 +158,20 @@ function Dashboard() {
           headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(pkg),
         });
-        const updated = res.ok ? await res.json() : pkg;
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showToast({
+            title: "Update Failed",
+            message: err.message || `Server error (${res.status}). Please sign out & sign in again.`,
+            type: "error",
+          });
+          return;
+        }
+        const updated = await res.json();
         setPackages((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
         showToast({
           title: "Package Updated",
-          message: `"${updated.title}" saved to backend.`,
+          message: `"${updated.title}" saved to MongoDB Atlas.`,
           type: "success",
         });
       } else {
@@ -171,23 +180,33 @@ function Dashboard() {
           headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(pkg),
         });
-        const created = res.ok ? await res.json() : pkg;
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showToast({
+            title: "Publish Failed",
+            message: err.message || `Server error (${res.status}). Please sign out & sign in again.`,
+            type: "error",
+          });
+          return;
+        }
+        const created = await res.json();
         setPackages((prev) => [created, ...prev]);
         showToast({
-          title: "Package Published",
-          message: `"${created.title}" added to backend catalog.`,
+          title: "Package Published!",
+          message: `"${created.title}" is now live on the website.`,
           type: "success",
         });
       }
+      setEditingPkg(null);
+      setActiveView("packages-view");
+      await fetchAllData();
     } catch {
       showToast({
-        title: "Sync Warning",
-        message: "Saved locally (backend unreachable).",
+        title: "Network Error",
+        message: "Could not reach backend API. Please try again.",
         type: "error",
       });
     }
-    setEditingPkg(null);
-    setActiveView("packages-view");
   };
 
   const handleConfirmDelete = async () => {
@@ -537,6 +556,7 @@ function Dashboard() {
             <AdminPackageForm
               key={editingPkg?.id || "new"}
               initialData={editingPkg}
+              categories={categories}
               onSave={handleSavePackage}
               onCancel={() => {
                 setEditingPkg(null);

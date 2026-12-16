@@ -9,7 +9,14 @@ const CATEGORIES = [
   "4x4 Road Trips",
 ];
 
-function AdminPackageForm({ initialData, onSave, onCancel }) {
+function AdminPackageForm({ initialData, categories = [], onSave, onCancel }) {
+  const categoryOptions = Array.from(
+    new Set([
+      ...CATEGORIES,
+      ...categories.map((c) => c.name).filter(Boolean),
+    ])
+  );
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     title: initialData?.title || "",
     location: initialData?.location || "",
@@ -91,10 +98,12 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const numericPrice = Number(form.price) || 0;
-    onSave({
+    setSubmitting(true);
+    try {
+      const numericPrice = Number(form.price) || 0;
+      await onSave({
       ...(initialData || {}),
       id:
         initialData?.id ||
@@ -112,7 +121,10 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
       overview: form.overview.trim(),
       highlights: form.highlights,
       itinerary: form.itinerary,
-    });
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -163,7 +175,7 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
             onChange={(e) => setForm({ ...form, category: e.target.value })}
             className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white"
           >
-            {CATEGORIES.map((c) => (
+            {categoryOptions.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -395,13 +407,33 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
                 placeholder="Day title"
                 className="md:col-span-4 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900"
               />
-              <input
-                type="text"
-                value={step.description}
-                onChange={(e) => updateDay(idx, "description", e.target.value)}
-                placeholder="Day activities & stay details"
-                className="md:col-span-5 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-700"
-              />
+              <div className="md:col-span-5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Daily Routine / Points
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateDay(
+                        idx,
+                        "description",
+                        step.description ? `${step.description}\n• ` : "• "
+                      )
+                    }
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold cursor-pointer"
+                  >
+                    <List className="w-3 h-3" />+ Point
+                  </button>
+                </div>
+                <textarea
+                  rows={3}
+                  value={step.description}
+                  onChange={(e) => updateDay(idx, "description", e.target.value)}
+                  placeholder={"• 07:00 AM Breakfast\n• 09:00 AM Sightseeing\n• 08:00 PM Dinner & Stay"}
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => removeDay(idx)}
@@ -417,10 +449,11 @@ function AdminPackageForm({ initialData, onSave, onCancel }) {
       <div className="pt-4 border-t border-slate-100 flex justify-end">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-display font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
         >
           <Save className="w-4 h-4" />
-          {initialData ? "Update Package" : "Publish Package"}
+          {submitting ? "Saving..." : initialData ? "Update Package" : "Publish Package"}
         </button>
       </div>
     </form>
