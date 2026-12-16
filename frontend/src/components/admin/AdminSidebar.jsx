@@ -23,9 +23,15 @@ function AdminSidebar({
   onLogout,
   mobileOpen,
   setMobileOpen,
+  userRole = "Super Admin",
+  userName = "Admin",
 }) {
   const [packagesOpen, setPackagesOpen] = useState(true);
   const [bookingsOpen, setBookingsOpen] = useState(false);
+
+  const canManageTours = userRole === "Super Admin" || userRole === "Tour Manager";
+  const canManageContent = userRole === "Super Admin" || userRole === "Content Editor";
+  const canViewRevenue = userRole === "Super Admin";
 
   const selectView = (view) => {
     setActiveView(view);
@@ -59,7 +65,7 @@ function AdminSidebar({
                   Pak<span className="text-emerald-600">Vista</span>
                 </p>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mt-0.5">
-                  Admin Panel
+                  {userRole}
                 </p>
               </div>
             </Link>
@@ -88,10 +94,11 @@ function AdminSidebar({
               <LayoutDashboard className="w-4 h-4" />
               <span>Dashboard</span>
             </button>
-            <div>
-              <button
-                type="button"
-                onClick={() => setPackagesOpen((v) => !v)}
+            {canManageTours && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setPackagesOpen((v) => !v)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                   activeView.startsWith("packages")
                     ? "bg-emerald-50 text-emerald-700"
@@ -138,10 +145,12 @@ function AdminSidebar({
                 </div>
               )}
             </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => setBookingsOpen((v) => !v)}
+            )}
+            {canManageTours && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setBookingsOpen((v) => !v)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                   activeView.startsWith("bookings")
                     ? "bg-emerald-50 text-emerald-700"
@@ -176,54 +185,63 @@ function AdminSidebar({
                 </div>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => selectView("revenue")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                activeView === "revenue"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
-                  : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
-              }`}
-            >
-              <DollarSign className="w-4 h-4" />
-              <span>Revenue</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => selectView("blog-view")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                activeView.startsWith("blog")
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
-                  : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
-              }`}
-            >
-              <FileText className="w-4 h-4" />
-              <span>Blog &amp; Editor</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => selectView("reviews")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                activeView === "reviews"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
-                  : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
-              }`}
-            >
-              <Star className="w-4 h-4" />
-              <span>Reviews</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => selectView("inquiries")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                activeView === "inquiries"
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
-                  : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
-              }`}
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Contact Responses</span>
-            </button>
+            )}
+            {canViewRevenue && (
+              <button
+                type="button"
+                onClick={() => selectView("revenue")}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  activeView === "revenue"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
+                    : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                }`}
+              >
+                <DollarSign className="w-4 h-4" />
+                <span>Revenue</span>
+              </button>
+            )}
+            {canManageContent && (
+              <button
+                type="button"
+                onClick={() => selectView("blog-view")}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  activeView.startsWith("blog")
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
+                    : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                }`}
+              >
+                <FileText className="w-4 h-4" />
+                <span>Blog &amp; Editor</span>
+              </button>
+            )}
+            {canManageContent && (
+              <button
+                type="button"
+                onClick={() => selectView("reviews")}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  activeView === "reviews"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
+                    : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                }`}
+              >
+                <Star className="w-4 h-4" />
+                <span>Reviews</span>
+              </button>
+            )}
+            {canManageTours && (
+              <button
+                type="button"
+                onClick={() => selectView("inquiries")}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  activeView === "inquiries"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
+                    : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                }`}
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Contact Responses</span>
+              </button>
+            )}
           </nav>
         </div>
         <div className="p-4 border-t border-emerald-100 space-y-1.5">

@@ -20,16 +20,44 @@ const seedDB = async () => {
 
     const seeded = [];
 
-    if (adminCount === 0) {
-      const { salt, passwordHash } = Admin.hashPassword(process.env.ADMIN_PASSWORD || "admin123");
-      await Admin.create({
+    const defaultAdmins = [
+      {
         email: process.env.ADMIN_EMAIL || "admin@pakvista.com",
-        passwordHash,
-        salt,
+        password: process.env.ADMIN_PASSWORD || "admin123",
         name: "Salman Karim",
         role: "Super Admin",
-      });
-      seeded.push("admins(1)");
+      },
+      {
+        email: "manager@pakvista.com",
+        password: "manager123",
+        name: "Hira Naveed",
+        role: "Tour Manager",
+      },
+      {
+        email: "editor@pakvista.com",
+        password: "editor123",
+        name: "Usman Farooq",
+        role: "Content Editor",
+      },
+    ];
+
+    let seededAdmins = 0;
+    for (const acc of defaultAdmins) {
+      const exists = await Admin.findOne({ email: acc.email });
+      if (!exists) {
+        const { salt, passwordHash } = Admin.hashPassword(acc.password);
+        await Admin.create({
+          email: acc.email,
+          passwordHash,
+          salt,
+          name: acc.name,
+          role: acc.role,
+        });
+        seededAdmins++;
+      }
+    }
+    if (seededAdmins > 0) {
+      seeded.push(`admins(${seededAdmins})`);
     }
 
     if (pkgCount === 0 && store.packages.length > 0) {

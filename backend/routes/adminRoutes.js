@@ -7,8 +7,14 @@ const Review = require("../models/reviewModel");
 const Blog = require("../models/blogModel");
 const Admin = require("../models/adminModel");
 const store = require("../data/store");
+const { requireAuth, requireRole } = require("../middleware/authMiddleware");
 
 const router = express.Router();
+
+// Verify current session & role
+router.get("/auth/me", requireAuth, (req, res) => {
+  res.status(200).json({ user: req.user });
+});
 
 // Real Admin Authentication (backed by MongoDB Atlas)
 router.post("/auth/login", async (req, res) => {
@@ -77,7 +83,7 @@ router.post("/bookings", async (req, res) => {
   }
 });
 
-router.patch("/bookings/:id", async (req, res) => {
+router.patch("/bookings/:id", requireAuth, requireRole("Super Admin", "Tour Manager"), async (req, res) => {
   try {
     const { id } = req.params;
     const updated = await Booking.findOneAndUpdate({ id }, req.body, { new: true });
@@ -118,7 +124,7 @@ router.post("/inquiries", async (req, res) => {
   }
 });
 
-router.patch("/inquiries/:id", async (req, res) => {
+router.patch("/inquiries/:id", requireAuth, requireRole("Super Admin", "Tour Manager"), async (req, res) => {
   try {
     const { id } = req.params;
     const updated = await Inquiry.findOneAndUpdate({ id }, req.body, { new: true });
@@ -129,7 +135,7 @@ router.patch("/inquiries/:id", async (req, res) => {
   }
 });
 
-router.delete("/inquiries/:id", async (req, res) => {
+router.delete("/inquiries/:id", requireAuth, requireRole("Super Admin"), async (req, res) => {
   try {
     const { id } = req.params;
     const deleted = await Inquiry.findOneAndDelete({ id });
@@ -171,7 +177,7 @@ router.post("/reviews", async (req, res) => {
   }
 });
 
-router.patch("/reviews/:id", async (req, res) => {
+router.patch("/reviews/:id", requireAuth, requireRole("Super Admin", "Content Editor"), async (req, res) => {
   try {
     const { id } = req.params;
     const updated = await Review.findOneAndUpdate({ id }, req.body, { new: true });
@@ -182,7 +188,7 @@ router.patch("/reviews/:id", async (req, res) => {
   }
 });
 
-router.delete("/reviews/:id", async (req, res) => {
+router.delete("/reviews/:id", requireAuth, requireRole("Super Admin"), async (req, res) => {
   try {
     const { id } = req.params;
     const deleted = await Review.findOneAndDelete({ id });
@@ -203,7 +209,7 @@ router.get("/blogs", async (req, res) => {
   }
 });
 
-router.post("/blogs", async (req, res) => {
+router.post("/blogs", requireAuth, requireRole("Super Admin", "Content Editor"), async (req, res) => {
   try {
     const body = req.body || {};
     const blog = await Blog.create({
@@ -237,7 +243,7 @@ router.post("/blogs", async (req, res) => {
   }
 });
 
-router.put("/blogs/:id", async (req, res) => {
+router.put("/blogs/:id", requireAuth, requireRole("Super Admin", "Content Editor"), async (req, res) => {
   try {
     const { id } = req.params;
     const updated = await Blog.findOneAndUpdate({ id }, { ...req.body, id }, { new: true });
@@ -248,7 +254,7 @@ router.put("/blogs/:id", async (req, res) => {
   }
 });
 
-router.delete("/blogs/:id", async (req, res) => {
+router.delete("/blogs/:id", requireAuth, requireRole("Super Admin"), async (req, res) => {
   try {
     const { id } = req.params;
     const deleted = await Blog.findOneAndDelete({ id });

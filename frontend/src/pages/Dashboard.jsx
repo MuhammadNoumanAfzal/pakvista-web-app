@@ -122,7 +122,7 @@ function Dashboard() {
       if (editingPkg) {
         const res = await fetch(`${API_BASE}/packages/${pkg.id}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(pkg),
         });
         const updated = res.ok ? await res.json() : pkg;
@@ -135,7 +135,7 @@ function Dashboard() {
       } else {
         const res = await fetch(`${API_BASE}/packages`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(pkg),
         });
         const created = res.ok ? await res.json() : pkg;
@@ -161,7 +161,7 @@ function Dashboard() {
     if (!confirmDelete) return;
     if (confirmDelete.type === "package") {
       try {
-        await fetch(`${API_BASE}/packages/${confirmDelete.item.id}`, { method: "DELETE" });
+        await fetch(`${API_BASE}/packages/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
         // fallback
       }
@@ -173,7 +173,7 @@ function Dashboard() {
       });
     } else if (confirmDelete.type === "inquiry") {
       try {
-        await fetch(`${API_BASE}/inquiries/${confirmDelete.item.id}`, { method: "DELETE" });
+        await fetch(`${API_BASE}/inquiries/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
         // fallback
       }
@@ -185,7 +185,7 @@ function Dashboard() {
       });
     } else if (confirmDelete.type === "review") {
       try {
-        await fetch(`${API_BASE}/reviews/${confirmDelete.item.id}`, { method: "DELETE" });
+        await fetch(`${API_BASE}/reviews/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
         // fallback
       }
@@ -197,7 +197,7 @@ function Dashboard() {
       });
     } else if (confirmDelete.type === "blog") {
       try {
-        await fetch(`${API_BASE}/blogs/${confirmDelete.item.id}`, { method: "DELETE" });
+        await fetch(`${API_BASE}/blogs/${confirmDelete.item.id}`, { method: "DELETE", headers: admin?.token ? { Authorization: `Bearer ${admin.token}` } : {} });
       } catch {
         // fallback
       }
@@ -216,7 +216,7 @@ function Dashboard() {
       if (editingBlog) {
         const res = await fetch(`${API_BASE}/blogs/${post.id}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(post),
         });
         const updated = res.ok ? await res.json() : post;
@@ -229,7 +229,7 @@ function Dashboard() {
       } else {
         const res = await fetch(`${API_BASE}/blogs`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
           body: JSON.stringify(post),
         });
         const created = res.ok ? await res.json() : post;
@@ -255,7 +255,7 @@ function Dashboard() {
     try {
       await fetch(`${API_BASE}/reviews/${rev.id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
         body: JSON.stringify({ status }),
       });
     } catch {
@@ -278,7 +278,7 @@ function Dashboard() {
     try {
       await fetch(`${API_BASE}/bookings/${id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
         body: JSON.stringify({ status: newStatus }),
       });
     } catch {
@@ -303,7 +303,7 @@ function Dashboard() {
     try {
       await fetch(`${API_BASE}/inquiries/${inq.id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(admin?.token ? { Authorization: `Bearer ${admin.token}` } : {}) },
         body: JSON.stringify({ status: nextStatus }),
       });
     } catch {
@@ -341,6 +341,8 @@ function Dashboard() {
         onLogout={handleLogout}
         mobileOpen={mobileOpen}
         setMobileOpen={setMobileOpen}
+        userRole={admin.role}
+        userName={admin.name}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -450,6 +452,8 @@ function Dashboard() {
               <AdminAnalytics
                 monthlyMetrics={analytics.monthlyMetrics}
                 packages={packages}
+                bookings={bookings}
+                analytics={analytics}
               />
 
               <AdminPackagesTable
