@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Packages &amp; PackageDetail — Line-by-Line Code Guide | PakVista</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.7; }
+      h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+      .container { max-width: 940px; margin: 0 auto; }
+      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 10px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 700px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 72px; display: flex; flex-direction: column; gap: 22px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 26px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+      .file-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+      .file-pill.blue { background: #e0f2fe; color: #075985; }
+      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+      .sub { font-size: 14px; color: #475569; margin-bottom: 14px; }
+      pre {
+        background: #050e26; color: #e2e8f0; padding: 15px 16px; border-radius: 14px;
+        overflow-x: auto; font-size: 12.5px; line-height: 1.65; margin-bottom: 16px;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .lines { display: flex; flex-direction: column; gap: 10px; }
+      .line-item {
+        background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;
+        border-radius: 12px; padding: 12px 14px; font-size: 13.8px; color: #334155;
+      }
+      .line-item strong { color: #050e26; display: block; margin-bottom: 2px; font-size: 13.5px; }
+      .say-box {
+        margin-top: 14px; background: #eff6ff; border: 1px solid #bfdbfe;
+        border-radius: 12px; padding: 12px 15px; font-size: 13.5px; color: #1e3a8a;
+      }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+      @media (max-width: 640px) {
+        .hero { padding: 32px 16px 38px; }
+        main { padding: 18px 14px 48px; }
+        .card { padding: 18px; border-radius: 16px; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">Easy Line-by-Line Code Guide</span>
+        <h1>Packages &amp; PackageDetail Logic</h1>
+        <p>
+          Every important logical code block from <code>Packages.jsx</code> and <code>PackageDetail.jsx</code>
+          explained in plain, everyday language so anyone can understand and explain it confidently in a viva.
+        </p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/guides/noor-gr.html">← Noor (GR) Master Guide</a>
+          <a class="btn btn-ghost" href="/viva-intro.html">Viva Intro</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com/packages" target="_blank">Live Packages Page ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- BLOCK 1 -->
+      <section class="card">
+        <span class="file-pill">Part 1 • frontend/src/pages/Packages.jsx</span>
+        <h2>1. Storing Memory Boxes (State &amp; URL Filters)</h2>
+        <p class="sub">Think of <code>useState</code> like labeled memory boxes that remember what the user typed or clicked.</p>
+        <pre><code>const [searchParams] = useSearchParams();
+const [packages, setPackages] = useState(packagesData);
+const [selectedCategory, setSelectedCategory] = useState(() =&gt; searchParams.get("category") || "All");
+const [query, setQuery] = useState(() =&gt; searchParams.get("q") || "");
+const [sortBy, setSortBy] = useState("featured");</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong>Line 1 — <code>useSearchParams()</code>:</strong> Reads extra words from the browser address bar (for example: <code>/packages?q=Hunza&amp;category=Mountain+Treks</code>).</div>
+          <div class="line-item"><strong>Line 2 — <code>packages</code> box:</strong> Holds the list of all tour packages currently shown on screen.</div>
+          <div class="line-item"><strong>Line 3 — <code>selectedCategory</code> box:</strong> Checks if the URL already has a category; if not, defaults to <code>"All"</code>.</div>
+          <div class="line-item"><strong>Line 4 — <code>query</code> box:</strong> Stores whatever destination the user typed in the search box (like <code>"Hunza"</code>).</div>
+          <div class="line-item"><strong>Line 5 — <code>sortBy</code> box:</strong> Remembers whether the user wants tours sorted by Featured, Lowest Price, Highest Price, or Top Rating.</div>
+        </div>
+      </section>
+
+      <!-- BLOCK 2 -->
+      <section class="card">
+        <span class="file-pill">Part 1 • frontend/src/pages/Packages.jsx</span>
+        <h2>2. Fetching Live Packages from MongoDB</h2>
+        <p class="sub">When the page opens, it automatically asks our live backend API for the latest tours saved in MongoDB Atlas.</p>
+        <pre><code>useEffect(() =&gt; {
+  fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/packages`)
+    .then((res) =&gt; (res.ok ? res.json() : null))
+    .then((data) =&gt; {
+      if (Array.isArray(data) &amp;&amp; data.length &gt; 0) setPackages(data);
+    })
+    .catch(() =&gt; {});
+}, []);</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>useEffect(..., [])</code>:</strong> Runs automatically <em>once</em> the moment the Packages page opens.</div>
+          <div class="line-item"><strong><code>fetch(.../packages)</code>:</strong> Sends a GET request to our live backend (<code>api.byzunash.com/api/packages</code>) or localhost when running locally.</div>
+          <div class="line-item"><strong><code>res.json()</code>:</strong> Converts the raw response from the server into a usable JavaScript list.</div>
+          <div class="line-item"><strong><code>setPackages(data)</code>:</strong> Puts the live MongoDB tours into our memory box, which instantly updates the screen!</div>
+        </div>
+        <div class="say-box"><strong>1-Line Viva Summary:</strong> "This <code>useEffect</code> fetches live packages from our Express + MongoDB API as soon as the page loads."</div>
+      </section>
+
+      <!-- BLOCK 3 -->
+      <section class="card">
+        <span class="file-pill">Part 1 • frontend/src/pages/Packages.jsx</span>
+        <h2>3. Search, Category, Duration Filter &amp; Price Sorting</h2>
+        <p class="sub">This is the brain of the Packages page — it checks every tour and only keeps the ones matching the user's filters.</p>
+        <pre><code>const filtered = packages
+  .filter((pkg) =&gt; {
+    const matchesCat = selectedCategory === "All" || pkg.category.toLowerCase() === selectedCategory.toLowerCase();
+    const matchesQuery = !query.trim() || pkg.title.toLowerCase().includes(query.toLowerCase()) || pkg.location.toLowerCase().includes(query.toLowerCase());
+    return matchesCat &amp;&amp; matchesQuery;
+  })
+  .sort((a, b) =&gt; {
+    if (sortBy === "price-low") return a.price - b.price;
+    if (sortBy === "price-high") return b.price - a.price;
+    if (sortBy === "rating") return b.rating - a.rating;
+    return 0;
+  });</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>.filter()</code>:</strong> Loops through every tour one by one like a security guard — only tours that pass <em>all</em> checks stay in the list.</div>
+          <div class="line-item"><strong><code>matchesCat</code>:</strong> Passes if "All" is selected OR the tour's category matches the clicked pill.</div>
+          <div class="line-item"><strong><code>matchesQuery</code>:</strong> Passes if the search box is empty OR the tour's title/location contains what the user typed (case-insensitive via <code>.toLowerCase()</code>).</div>
+          <div class="line-item"><strong><code>.sort()</code>:</strong> Reorders the matching tours — <code>a.price - b.price</code> puts cheapest first; <code>b.price - a.price</code> puts most expensive first.</div>
+        </div>
+      </section>
+
+      <!-- BLOCK 4 -->
+      <section class="card">
+        <span class="file-pill blue">Part 2 • frontend/src/pages/PackageDetail.jsx</span>
+        <h2>4. Finding the Exact Tour by URL ID &amp; Loading Spinner</h2>
+        <p class="sub">When you click a tour card (e.g. <code>/packages/hunza-attabad-lake</code>), this code finds that exact tour.</p>
+        <pre><code>const { id } = useParams();
+const [loadingPkg, setLoadingPkg] = useState(true);
+const pkg = allPackages.find((item) =&gt; item.id === id);
+
+if (!pkg &amp;&amp; loadingPkg) return &lt;Spinner /&gt;;
+if (!pkg) return &lt;NotFound /&gt;;</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>useParams()</code>:</strong> Grabs the unique tour ID from the URL (like <code>hunza-attabad-lake</code>).</div>
+          <div class="line-item"><strong><code>allPackages.find(...)</code>:</strong> Searches our MongoDB list to pick out the single tour whose <code>id</code> matches the URL.</div>
+          <div class="line-item"><strong><code>loadingPkg</code> check:</strong> While data is still arriving from MongoDB, it shows a clean Loading Spinner instead of flashing a 404 error!</div>
+        </div>
+      </section>
+
+      <!-- BLOCK 5 -->
+      <section class="card">
+        <span class="file-pill blue">Part 2 • frontend/src/pages/PackageDetail.jsx</span>
+        <h2>5. Auto-Playing Photo Slider</h2>
+        <p class="sub">Automatically switches the tour's gallery photo every 4.5 seconds and loops back to the first photo.</p>
+        <pre><code>useEffect(() =&gt; {
+  if (!gallery.length || paused) return;
+  const timer = setInterval(() =&gt; {
+    setSlideIndex((prev) =&gt; (prev + 1) % gallery.length);
+  }, 4500);
+  return () =&gt; clearInterval(timer);
+}, [gallery.length, paused]);</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>if (!gallery.length || paused) return</code>:</strong> If there are no photos or the user hovered to pause, do nothing.</div>
+          <div class="line-item"><strong><code>setInterval(..., 4500)</code>:</strong> Runs every 4.5 seconds (4500 milliseconds).</div>
+          <div class="line-item"><strong><code>(prev + 1) % gallery.length</code>:</strong> Moves to the next photo, and when it reaches the last photo, the <code>%</code> (remainder) wraps it neatly back to <code>0</code>!</div>
+          <div class="line-item"><strong><code>return () =&gt; clearInterval(timer)</code>:</strong> Cleans up the timer when leaving the page so it doesn't waste memory.</div>
+        </div>
+      </section>
+
+      <!-- BLOCK 6 -->
+      <section class="card">
+        <span class="file-pill blue">Part 2 • frontend/src/pages/PackageDetail.jsx</span>
+        <h2>6. Rendering Bullet Points &amp; Live Price Calculation</h2>
+        <p class="sub">Turns multi-line day routines saved in Admin into clean bullet lines, and calculates total PKR price live.</p>
+        <pre><code>const totalAmount = pkg.price * guests;
+
+{(step.description || "").split("\n").map((line, i) =&gt; (
+  &lt;p key={i}&gt;{line}&lt;/p&gt;
+))}</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>pkg.price * guests</code>:</strong> Automatically multiplies per-person price by the number of guests whenever the user clicks <code>+</code> or <code>-</code>.</div>
+          <div class="line-item"><strong><code>.split("\n")</code>:</strong> Splits the Admin's daily routine text wherever there is a new line.</div>
+          <div class="line-item"><strong><code>.map(...)</code>:</strong> Displays each bullet point as its own clean paragraph on screen.</div>
+        </div>
+      </section>
+
+      <p class="footer">PakVista — Travel &amp; Tourism • Easy Line-by-Line Code Guide</p>
+    </main>
+  </body>
+</html>
