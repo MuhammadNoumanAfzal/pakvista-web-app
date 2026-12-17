@@ -3,112 +3,404 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Noor Fatima (GR) — PakVista Personal Guide</title>
+    <title>Noor Fatima (GR) — Complete Study &amp; Viva Master Guide | PakVista</title>
     <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.65; }
-  h1, h2, h3 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
-  .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
-  .container { max-width: 980px; margin: 0 auto; }
-  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
-  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
-  .hero p { max-width: 680px; color: #dbeafe; font-size: 15px; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform 0.2s ease; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: #38bdf8; color: #050e26; }
-  .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-  main { padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 22px; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
-  .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
-  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
-  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
-  table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 13.5px; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-  th { background: #eff6ff; color: #050e26; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-  tr:last-child td { border-bottom: none; }
-  .member-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
-  .member-id { display: flex; align-items: center; gap: 14px; }
-  .avatar { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #050e26); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .member-role { font-size: 13px; color: #0369a1; font-weight: 600; margin-top: 2px; }
-  .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8; white-space: nowrap; }
-  .pill-lead { background: #dcfce7; color: #166534; }
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
-  .box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #0369a1; margin-bottom: 10px; }
-  ul, ol { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #334155; }
-  .flow { font-size: 13.5px; color: #334155; background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
-  .qa { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; }
-  .qa:last-child { margin-bottom: 0; }
-  .qa strong { display: block; color: #050e26; font-size: 13.5px; margin-bottom: 3px; }
-  .qa p { font-size: 13px; color: #334155; }
-  .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jump-pill { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #050e26; text-decoration: none; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease; }
-  .jump-pill:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
-  .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
-  @media (max-width: 680px) {
-    .hero { padding: 32px 16px 38px; }
-    main { padding: 18px 14px 48px; }
-    .card { padding: 18px; border-radius: 16px; }
-    .cols { grid-template-columns: 1fr; }
-    .nav-links { flex-direction: column; }
-    .btn { width: 100%; justify-content: center; }
-  }
-</style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: #f4f7fb;
+        color: #0f172a;
+        line-height: 1.7;
+      }
+      h1, h2, h3, h4 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero {
+        background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%);
+        color: #fff;
+        padding: 48px 20px 56px;
+      }
+      .container { max-width: 960px; margin: 0 auto; }
+      .badge {
+        display: inline-block; padding: 6px 14px; border-radius: 999px;
+        background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; margin-bottom: 12px;
+      }
+      .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 10px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 720px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+        border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700;
+      }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 72px; display: flex; flex-direction: column; gap: 24px; }
+      .toc {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px;
+      }
+      .toc a {
+        padding: 7px 14px; border-radius: 999px; background: #eff6ff; color: #050e26;
+        text-decoration: none; font-size: 12.5px; font-weight: 700;
+      }
+      .toc a:hover { background: #0284c7; color: #fff; }
+      .card {
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 22px;
+        padding: 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      }
+      .step-tag {
+        display: inline-block; padding: 4px 12px; border-radius: 999px;
+        background: #dcfce7; color: #166534; font-size: 11.5px; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+      }
+      .card h2 { font-size: 22px; color: #050e26; margin-bottom: 8px; }
+      .lead { font-size: 14.5px; color: #475569; margin-bottom: 18px; }
+      .file-block {
+        background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;
+        padding: 18px; margin-bottom: 16px;
+      }
+      .file-block:last-child { margin-bottom: 0; }
+      .file-path {
+        display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: #050e26; color: #7dd3fc; padding: 4px 10px; border-radius: 8px;
+        font-size: 12.5px; font-weight: 700; margin-bottom: 10px; word-break: break-all;
+      }
+      .file-block h3 { font-size: 16px; color: #050e26; margin-bottom: 6px; }
+      .file-block p { font-size: 13.8px; color: #334155; margin-bottom: 10px; }
+      ul, ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: #334155; }
+      pre {
+        background: #050e26; color: #e2e8f0; padding: 14px 16px; border-radius: 12px;
+        overflow-x: auto; font-size: 12.5px; line-height: 1.6; margin: 10px 0;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .ic {
+        background: #eef2ff; color: #1e40af; padding: 1px 6px; border-radius: 5px;
+        font-size: 12.5px; font-weight: 600; word-break: break-word;
+      }
+      .tip {
+        background: #eff6ff; border-left: 4px solid #0284c7; padding: 14px 16px;
+        border-radius: 10px; font-size: 13.8px; color: #1e3a8a; margin-top: 14px;
+      }
+      .qa {
+        padding: 15px 16px; border-radius: 14px; background: #f8fafc;
+        border: 1px solid #e2e8f0; margin-bottom: 10px;
+      }
+      .qa:last-child { margin-bottom: 0; }
+      .qa strong { display: block; color: #050e26; font-size: 14px; margin-bottom: 4px; }
+      .qa p { font-size: 13.5px; color: #334155; }
+      .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; margin-top: 10px; }
+      table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13.5px; }
+      th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid #e2e8f0; }
+      th { background: #eff6ff; color: #050e26; font-size: 12px; text-transform: uppercase; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 10px; }
+      @media (max-width: 680px) {
+        .hero { padding: 34px 16px 40px; }
+        main { padding: 18px 14px 54px; }
+        .card { padding: 18px; border-radius: 16px; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
   </head>
   <body>
     <header class="hero">
       <div class="container">
-        <span class="badge">Member 1 • Personal Viva &amp; Code Guide</span>
+        <span class="badge">Team Lead • Complete Study &amp; Viva Master Guide</span>
         <h1>Noor Fatima (GR)</h1>
-        <p>Tour Packages, Package Details, Categories, Role-Based Auth & Deployment</p>
+        <p>
+          Your complete step-by-step study plan from <strong>Backend → Security → Database → Frontend → Live Deployment</strong>.
+          Follow Steps 1 to 7 in order — by the end, you will understand every single line of code in your assigned modules and ace your viva effortlessly.
+        </p>
         <div class="nav-links">
-          <a class="btn btn-primary" href="/team.html">← Back to Task Division</a>
+          <a class="btn btn-primary" href="/team.html">← Task Division</a>
           <a class="btn btn-ghost" href="/docs.html">Project Docs</a>
           <a class="btn btn-ghost" href="https://pakvista.byzunash.com" target="_blank">Live Website ↗</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com/dashboard" target="_blank">Admin Dashboard ↗</a>
         </div>
       </div>
     </header>
+
     <main class="container">
+      <!-- Quick Study Roadmap -->
+      <nav class="toc" aria-label="Study Steps">
+        <a href="#step1">Step 1: MongoDB &amp; Server</a>
+        <a href="#step2">Step 2: Role-Based Auth</a>
+        <a href="#step3">Step 3: Categories API</a>
+        <a href="#step4">Step 4: Packages MVC</a>
+        <a href="#step5">Step 5: Public Frontend</a>
+        <a href="#step6">Step 6: Admin Frontend</a>
+        <a href="#step7">Step 7: Deployment &amp; Viva Q&amp;A</a>
+      </nav>
+
+      <!-- Recommended Study Order -->
       <section class="card">
-        <div class="member-head">
-          <div class="member-id">
-            <div class="avatar">NF</div>
-            <div>
-              <h2>Noor Fatima (GR)</h2>
-              <p class="member-role">Tour Packages, Package Details, Categories, Role-Based Auth & Deployment</p>
-            </div>
-          </div>
-          <span class="pill pill-lead">Team Lead • 3 Frontend + 4 Backend</span>
+        <span class="step-tag">Best Study Strategy</span>
+        <h2>Why Study Backend First, Then Frontend?</h2>
+        <p class="lead">
+          Always learn the <strong>Backend first</strong> (Steps 1–4) because the Frontend only displays and submits data to the Backend APIs. Once you know how MongoDB stores data and how Authentication protects routes, reading the React Frontend (Steps 5–6) becomes 10x easier!
+        </p>
+        <ol>
+          <li><strong>Step 1 (15 mins):</strong> Understand how Express starts and connects to MongoDB Atlas (<span class="ic">server.js</span>, <span class="ic">app.js</span>, <span class="ic">db.js</span>).</li>
+          <li><strong>Step 2 (25 mins):</strong> Master Role-Based Authentication — password hashing, Bearer tokens &amp; middleware (<span class="ic">adminModel.js</span>, <span class="ic">authMiddleware.js</span>, <span class="ic">/api/auth/login</span>).</li>
+          <li><strong>Step 3 (15 mins):</strong> Read the Categories backend (<span class="ic">categoryModel.js</span> &amp; <span class="ic">/api/categories</span>).</li>
+          <li><strong>Step 4 (25 mins):</strong> Read the Packages MVC backend (<span class="ic">packageModel.js</span>, <span class="ic">packageController.js</span>, <span class="ic">packageRoutes.js</span>).</li>
+          <li><strong>Step 5 (25 mins):</strong> Move to Public Frontend (<span class="ic">Packages.jsx</span> &amp; <span class="ic">PackageDetail.jsx</span>).</li>
+          <li><strong>Step 6 (30 mins):</strong> Read Admin Frontend (<span class="ic">AdminLogin.jsx</span>, <span class="ic">AdminSidebar.jsx</span>, <span class="ic">AdminPackageForm.jsx</span>, <span class="ic">AdminCategoriesManager.jsx</span>).</li>
+          <li><strong>Step 7 (15 mins):</strong> Practice the Live Demo Script &amp; Viva Q&amp;A below.</li>
+        </ol>
+      </section>
+
+      <!-- STEP 1 -->
+      <section id="step1" class="card">
+        <span class="step-tag">Step 1 • Backend Foundation</span>
+        <h2>Express Server &amp; MongoDB Atlas Connection</h2>
+        <p class="lead">Start here. These 3 files boot the backend server and connect your application to MongoDB Atlas in the cloud.</p>
+
+        <div class="file-block">
+          <span class="file-path">backend/server.js</span>
+          <h3>Entry Point of the Backend</h3>
+          <p>Loads environment variables from <span class="ic">.env</span> using <span class="ic">dotenv</span>, connects to MongoDB Atlas by calling <span class="ic">connectDB()</span>, and starts listening on <span class="ic">PORT</span> (5000).</p>
+          <pre><code>require("dotenv").config();
+const app = require("./app");
+const connectDB = require("./config/db");
+
+connectDB();
+app.listen(process.env.PORT || 5000, () => { ... });</code></pre>
         </div>
-        <div class="cols">
-          <div class="box">
-            <h3>Frontend Folders &amp; Files</h3>
-            <ul><li>frontend/src/pages/Packages.jsx — Live tour catalog with search, category/duration filters, price sorting, seasonal calendar & budget estimator</li><li>frontend/src/pages/PackageDetail.jsx — Multi-photo slider, quick specs, bullet-point overview, day-by-day itinerary & Included/Excluded lists</li><li>frontend/src/components/admin/AdminLogin.jsx — Real MongoDB-backed Admin Login screen</li><li>frontend/src/components/admin/AdminPackagesTable.jsx & AdminPackageForm.jsx — Multi-image upload, bullet-point overview toolbar, daily routine builder & Included/Excluded editors</li><li>frontend/src/components/admin/AdminCategoriesManager.jsx — Add/Delete custom travel categories with cover photos</li></ul>
-          </div>
-          <div class="box">
-            <h3>Backend Folders &amp; Files</h3>
-            <ul><li>backend/config/db.js — Connects Express to MongoDB Atlas via MONGO_URI</li><li>backend/models/adminModel.js — Mongoose Admin schema with salted scrypt password hashing</li><li>backend/middleware/authMiddleware.js — requireAuth & requireRole middleware verifying HMAC-SHA256 Bearer tokens</li><li>backend/models/packageModel.js, controllers/packageController.js, routes/packageRoutes.js — Full Packages CRUD API (/api/packages)</li><li>backend/models/categoryModel.js & routes/adminRoutes.js — Categories CRUD API (/api/categories) & /api/auth/login</li></ul>
-          </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/config/db.js</span>
+          <h3>MongoDB Atlas Connection</h3>
+          <p>Uses <span class="ic">mongoose.connect(process.env.MONGO_URI)</span> inside a <span class="ic">try/catch</span> block. Keeping <span class="ic">MONGO_URI</span> in <span class="ic">.env</span> ensures database credentials are never hardcoded in source files.</p>
         </div>
-        <div class="flow"><strong>How Your Module Works:</strong> When an admin logs in on /dashboard, AdminLogin.jsx sends POST /api/auth/login. The backend verifies the salted scrypt hash in MongoDB and returns a signed HMAC-SHA256 Bearer token + role. Packages.jsx fetches live tours from GET /api/packages and filters via URL params (?q=...&category=...&duration=...). Creating or updating a package or category in /dashboard saves directly to MongoDB Atlas and updates the live website immediately.</div>
-        <div class="cols">
-          <div class="box">
-            <h3>Live Demo Checklist</h3>
-            <ol><li>Open https://pakvista.byzunash.com/packages — show live search, category/duration filters, price sorting & Custom Budget Estimator.</li><li>Click any tour card to open /packages/:id — show the multi-image gallery, bullet-point daily itinerary & Included/Excluded lists.</li><li>Open /dashboard — sign in as Super Admin (admin@pakvista.com / admin123), add a Category, and publish a Package with multiple photos.</li><li>Sign out and sign in as Content Editor (editor@pakvista.com / editor123) to prove Role-Based Access Control hides Packages & Revenue.</li></ol>
-          </div>
-          <div class="box">
-            <h3>Top Viva Q&amp;A</h3>
-            <div class="qa"><strong>Q: How are passwords stored securely in MongoDB?</strong><p>A: Passwords are never stored in plain text. adminModel.js generates a random 16-byte salt and hashes passwords using Node crypto.scryptSync (64-byte key), verified with crypto.timingSafeEqual.</p></div><div class="qa"><strong>Q: How does Role-Based Authentication work?</strong><p>A: On login, the server signs a Bearer token with HMAC-SHA256 containing the user role. Protected routes run requireAuth and requireRole(...), returning 401 if unauthenticated or 403 if the role is not permitted.</p></div><div class="qa"><strong>Q: How are multiple images uploaded?</strong><p>A: AdminPackageForm.jsx uses the browser FileReader API with <input type="file" multiple /> to convert selected images to Base64 data URLs stored in MongoDB's gallery array.</p></div><div class="qa"><strong>Q: How do Home search filters work with /packages?</strong><p>A: SearchBar.jsx passes URLSearchParams (?q=...&duration=...) to /packages. Packages.jsx reads them via useSearchParams(), filters live packages, and smooth-scrolls to #packages-results.</p></div>
+
+        <div class="file-block">
+          <span class="file-path">backend/app.js</span>
+          <h3>Express Middleware &amp; Route Mounting</h3>
+          <ul>
+            <li><span class="ic">app.use(cors())</span> — Allows our frontend domain (<span class="ic">pakvista.byzunash.com</span>) to call our backend domain (<span class="ic">api.byzunash.com</span>).</li>
+            <li><span class="ic">app.use(express.json({ limit: "10mb" }))</span> — Parses incoming JSON bodies and allows up to 10MB so Base64 multi-image uploads work smoothly.</li>
+            <li>Mounts <span class="ic">/api/packages</span> (Package routes) and <span class="ic">/api</span> (Auth, Categories, Bookings, etc.).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step2" class="card">
+        <span class="step-tag">Step 2 • Security Core</span>
+        <h2>Role-Based Authentication (RBAC)</h2>
+        <p class="lead">This is the most impressive part of your viva. Read these 3 files carefully to explain how passwords, tokens, and roles work.</p>
+
+        <div class="file-block">
+          <span class="file-path">backend/models/adminModel.js</span>
+          <h3>Admin Schema &amp; Password Hashing</h3>
+          <p>Stores <span class="ic">email</span>, <span class="ic">passwordHash</span>, <span class="ic">salt</span>, <span class="ic">name</span>, and <span class="ic">role</span>. We use Node's built-in <span class="ic">crypto</span> module:</p>
+          <ul>
+            <li><strong>Hashing (<span class="ic">hashPassword</span>):</strong> Generates a random 16-byte <span class="ic">salt</span> and hashes the password with <span class="ic">crypto.scryptSync(password, salt, 64)</span>.</li>
+            <li><strong>Verification (<span class="ic">verifyPassword</span>):</strong> Re-hashes the entered password with the stored salt and compares using <span class="ic">crypto.timingSafeEqual()</span> to prevent timing attacks.</li>
+          </ul>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/routes/adminRoutes.js → POST /api/auth/login</span>
+          <h3>Login &amp; Signed Token Generation</h3>
+          <p>Finds the admin by <span class="ic">email</span> in MongoDB, verifies the password, and creates a signed session token:</p>
+          <pre><code>const payload = Buffer.from(JSON.stringify({ id, email, role, iat })).toString("base64url");
+const signature = crypto.createHmac("sha256", secret).update(payload).digest("base64url");
+const token = `${payload}.${signature}`;</code></pre>
+          <p>Returns <span class="ic">{ token, user: { email, name, role } }</span> to the frontend.</p>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/middleware/authMiddleware.js</span>
+          <h3>Route Protection Middleware</h3>
+          <ul>
+            <li><strong><span class="ic">requireAuth</span>:</strong> Reads <span class="ic">Authorization: Bearer &lt;token&gt;</span>, recomputes the HMAC-SHA256 signature, and attaches <span class="ic">req.user</span>. Returns <strong>401 Unauthorized</strong> if invalid/missing.</li>
+            <li><strong><span class="ic">requireRole(...allowedRoles)</span>:</strong> Checks if <span class="ic">req.user.role</span> is in <span class="ic">allowedRoles</span>. Returns <strong>403 Forbidden</strong> if the user lacks permission.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Role</th><th>Email</th><th>Password</th><th>Allowed Actions</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Super Admin</strong></td><td><span class="ic">admin@pakvista.com</span></td><td><span class="ic">admin123</span></td><td>Everything (Create, Edit, Delete, Revenue)</td></tr>
+                <tr><td><strong>Tour Manager</strong></td><td><span class="ic">manager@pakvista.com</span></td><td><span class="ic">manager123</span></td><td>Packages (Add/Edit), Categories, Bookings, Inquiries</td></tr>
+                <tr><td><strong>Content Editor</strong></td><td><span class="ic">editor@pakvista.com</span></td><td><span class="ic">editor123</span></td><td>Blog &amp; Editor, Reviews Moderation</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
-      <p class="footer">PakVista — Travel &amp; Tourism • Personal Guide for Noor Fatima (GR)</p>
+
+      <!-- STEP 3 -->
+      <section id="step3" class="card">
+        <span class="step-tag">Step 3 • Categories Backend</span>
+        <h2>Dynamic Categories Module</h2>
+        <p class="lead">Allows admins to create new travel categories that automatically sync to both the Package Form and the Home page.</p>
+
+        <div class="file-block">
+          <span class="file-path">backend/models/categoryModel.js</span>
+          <h3>Category Schema</h3>
+          <p>Defines <span class="ic">id</span> (unique slug), <span class="ic">name</span> (unique), <span class="ic">tagline</span>, <span class="ic">trips</span> (badge label), and <span class="ic">image</span>.</p>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/routes/adminRoutes.js → /api/categories</span>
+          <h3>Category REST Endpoints</h3>
+          <ul>
+            <li><span class="ic">GET /api/categories</span> — Public route returning all categories from MongoDB.</li>
+            <li><span class="ic">POST /api/categories</span> — Protected by <span class="ic">requireAuth, requireRole("Super Admin", "Tour Manager")</span>.</li>
+            <li><span class="ic">DELETE /api/categories/:id</span> — Restricted to <span class="ic">requireRole("Super Admin")</span> only.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section id="step4" class="card">
+        <span class="step-tag">Step 4 • Packages Backend (MVC)</span>
+        <h2>Packages Model, Controller &amp; Routes</h2>
+        <p class="lead">Follows strict MVC separation: Schema in <strong>Models</strong>, Logic in <strong>Controllers</strong>, URLs + RBAC in <strong>Routes</strong>.</p>
+
+        <div class="file-block">
+          <span class="file-path">backend/models/packageModel.js</span>
+          <h3>Rich Package Schema</h3>
+          <p>Includes a nested <span class="ic">itineraryItemSchema</span> (<span class="ic">day</span>, <span class="ic">title</span>, <span class="ic">description</span>) plus arrays for <span class="ic">gallery[]</span>, <span class="ic">highlights[]</span>, <span class="ic">included[]</span>, and <span class="ic">excluded[]</span>.</p>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/controllers/packageController.js</span>
+          <h3>4 Async CRUD Functions</h3>
+          <ul>
+            <li><span class="ic">getPackages</span> — <span class="ic">Package.find().sort({ createdAt: -1 }).lean()</span> (newest tours appear first).</li>
+            <li><span class="ic">createPackage</span> — Generates a clean URL slug <span class="ic">id</span>, formats <span class="ic">priceLabel</span> (<span class="ic">PKR 48,000</span>), and calls <span class="ic">Package.create()</span>.</li>
+            <li><span class="ic">updatePackage</span> — Uses <span class="ic">Package.findOneAndUpdate({ id }, ..., { new: true })</span>.</li>
+            <li><span class="ic">deletePackage</span> — Uses <span class="ic">Package.findOneAndDelete({ id })</span>.</li>
+          </ul>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">backend/routes/packageRoutes.js</span>
+          <h3>Protected Routes</h3>
+          <p><span class="ic">GET /</span> is public; <span class="ic">POST /</span> and <span class="ic">PUT /:id</span> allow Super Admin &amp; Tour Manager; <span class="ic">DELETE /:id</span> allows Super Admin only.</p>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section id="step5" class="card">
+        <span class="step-tag">Step 5 • Public Frontend</span>
+        <h2>Packages Catalog &amp; Package Detail Pages</h2>
+        <p class="lead">Now move to the React Frontend and see how it consumes the APIs you just studied.</p>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/pages/Packages.jsx</span>
+          <h3>Live Search, Filtering &amp; Auto-Scroll</h3>
+          <ul>
+            <li>Fetches live tours from <span class="ic">${import.meta.env.VITE_API_URL}/packages</span> on mount.</li>
+            <li>Uses React Router's <span class="ic">useSearchParams()</span> to read <span class="ic">?q=...&amp;category=...&amp;duration=...</span> sent from the Home search bar or category cards.</li>
+            <li>When query params are present, automatically smooth-scrolls to <span class="ic">#packages-results</span> so users immediately see matching tours.</li>
+            <li>Includes price/rating sorting, Seasonal Travel Calendar, and interactive Custom Trip Budget Estimator.</li>
+          </ul>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/pages/PackageDetail.jsx</span>
+          <h3>Multi-Photo Slider, Bullet Points &amp; Loading State</h3>
+          <ul>
+            <li>Reads <span class="ic">:id</span> via <span class="ic">useParams()</span> and fetches live packages from MongoDB.</li>
+            <li>Uses <span class="ic">loadingPkg</span> state to show a loading spinner while fetching — preventing a 404 flash for newly added packages.</li>
+            <li>Auto-plays the <span class="ic">gallery[]</span> photo slider and renders <span class="ic">overview</span> &amp; day-by-day <span class="ic">itinerary</span> descriptions with <span class="ic">whitespace-pre-line</span> so bullet points display cleanly.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- STEP 6 -->
+      <section id="step6" class="card">
+        <span class="step-tag">Step 6 • Admin Frontend</span>
+        <h2>Admin Login, Package Form &amp; Categories UI</h2>
+        <p class="lead">How staff authenticate and manage Packages &amp; Categories from <span class="ic">/dashboard</span>.</p>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/components/admin/AdminLogin.jsx</span>
+          <h3>Real Authentication UI</h3>
+          <p>Sends <span class="ic">POST /api/auth/login</span>. On success, saves <span class="ic">{ email, name, role, token }</span> to <span class="ic">localStorage</span> (<span class="ic">pakvista_admin_auth</span>) and opens the Dashboard. On failure, displays a red Toast alert.</p>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/components/admin/AdminSidebar.jsx</span>
+          <h3>Role-Aware Navigation</h3>
+          <p>Receives <span class="ic">userRole</span> and conditionally renders menu items (<span class="ic">canManageTours</span>, <span class="ic">canManageContent</span>, <span class="ic">canViewRevenue</span>) so each role only sees permitted sections.</p>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/components/admin/AdminPackageForm.jsx</span>
+          <h3>Rich Package Creator &amp; Editor</h3>
+          <ul>
+            <li><strong>Live Categories Dropdown:</strong> Receives <span class="ic">categories</span> from MongoDB so newly added categories appear immediately.</li>
+            <li><strong>Multiple Photo Upload:</strong> Uses <span class="ic">&lt;input type="file" multiple /&gt;</span> + <span class="ic">FileReader</span> to preview and store multiple gallery images.</li>
+            <li><strong>Formatting Toolbar &amp; Daily Routine:</strong> Heading, Bold, Bullet Point (<span class="ic">•</span>), Write/Preview toggle on Overview, plus a <span class="ic">+ Point</span> button on every itinerary day.</li>
+            <li><strong>Included / Not Included:</strong> Dynamic emerald &amp; rose pill editors synced to MongoDB.</li>
+          </ul>
+        </div>
+
+        <div class="file-block">
+          <span class="file-path">frontend/src/components/admin/AdminCategoriesManager.jsx</span>
+          <h3>Categories Manager</h3>
+          <p>Allows adding new categories (Name, Tagline, Badge, Cover upload/URL) and deleting existing ones (Super Admin only), sending <span class="ic">Authorization: Bearer &lt;token&gt;</span>.</p>
+        </div>
+      </section>
+
+      <!-- STEP 7 -->
+      <section id="step7" class="card">
+        <span class="step-tag">Step 7 • Deployment &amp; Viva Prep</span>
+        <h2>Live Hosting &amp; Top Viva Questions</h2>
+
+        <div class="file-block">
+          <h3>Live Architecture (Hostinger + MongoDB Atlas)</h3>
+          <ul>
+            <li><strong>Frontend:</strong> Deployed at <span class="ic">https://pakvista.byzunash.com</span> with <span class="ic">frontend/public/.htaccess</span> rewriting all React Router paths to <span class="ic">index.html</span> so page refreshes never 404.</li>
+            <li><strong>Backend:</strong> Deployed at <span class="ic">https://api.byzunash.com</span> running Express on Node.js 22 with <span class="ic">MONGO_URI</span> stored securely in Hostinger Environment Variables.</li>
+          </ul>
+        </div>
+
+        <div class="tip">
+          <strong>5-Minute Live Demo Order for Your Viva:</strong>
+          1) Show <span class="ic">/packages</span> search, filters &amp; budget estimator →
+          2) Open a package detail page to show gallery &amp; bullet itinerary →
+          3) Log into <span class="ic">/dashboard</span> as Super Admin, add a Category &amp; publish a Package →
+          4) Sign out &amp; log in as <span class="ic">editor@pakvista.com</span> to prove Role-Based Access Control hides Packages &amp; Revenue!
+        </div>
+
+        <h3 style="margin: 20px 0 12px; font-size: 17px; color: #050e26;">Top Viva Questions &amp; Ready Answers</h3>
+        <div class="qa">
+          <strong>1. Why did you use scrypt instead of storing plain-text passwords?</strong>
+          <p>Plain-text passwords expose all accounts if a database leaks. We generate a unique 16-byte random salt per user and hash with <code>crypto.scryptSync</code> (memory-hard key derivation), verified with <code>crypto.timingSafeEqual</code>.</p>
+        </div>
+        <div class="qa">
+          <strong>2. What is the difference between 401 and 403 in your auth middleware?</strong>
+          <p><code>401 Unauthorized</code> means the user is not logged in or their Bearer token is invalid (handled by <code>requireAuth</code>). <code>403 Forbidden</code> means they are logged in, but their role is not allowed to perform that action (handled by <code>requireRole</code>).</p>
+        </div>
+        <div class="qa">
+          <strong>3. Why did you use MVC architecture in the backend?</strong>
+          <p>MVC separates concerns: Models define MongoDB schemas, Controllers hold business/database logic, and Routes map HTTP endpoints + middleware. This makes the code clean, modular, and easy to scale.</p>
+        </div>
+        <div class="qa">
+          <strong>4. Why is <code>.htaccess</code> needed in the React frontend on Hostinger?</strong>
+          <p>React Router handles routes like <code>/packages</code> or <code>/dashboard</code> on the client side. Without <code>.htaccess</code> rewriting requests to <code>index.html</code>, refreshing a nested route on Hostinger's web server would return a 404.</p>
+        </div>
+        <div class="qa">
+          <strong>5. How does the frontend talk to the backend in both local and live environments?</strong>
+          <p>We use Vite's environment variable <code>import.meta.env.VITE_API_URL</code> — pointing to <code>http://localhost:5000/api</code> locally and <code>https://api.byzunash.com/api</code> in production.</p>
+        </div>
+      </section>
+
+      <p class="footer">PakVista — Travel &amp; Tourism • Master Study Guide for Noor Fatima (GR)</p>
     </main>
   </body>
 </html>
