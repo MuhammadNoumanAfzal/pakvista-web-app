@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PakVista — Viva Introduction &amp; 3-Tier Architecture</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        background: #f4f7fb;
+        color: #0f172a;
+        line-height: 1.7;
+        padding: 24px 16px;
+      }
+      .doc {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+      .header {
+        background: #050e26;
+        color: #ffffff;
+        padding: 36px 28px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #0369a1;
+        color: #e0f2fe;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+      .header h1 { font-size: 26px; margin-bottom: 6px; }
+      .header p { color: #cbd5e1; font-size: 14px; }
+      .content { padding: 28px; }
+      h2 {
+        font-size: 19px;
+        color: #050e26;
+        border-bottom: 2px solid #e0f2fe;
+        padding-bottom: 6px;
+        margin: 24px 0 12px;
+      }
+      h2:first-child { margin-top: 0; }
+      .speech {
+        background: #eff6ff;
+        border-left: 4px solid #0284c7;
+        padding: 16px 18px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        color: #0f172a;
+      }
+      .table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
+      table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13.5px; }
+      th, td { text-align: left; padding: 11px 13px; border: 1px solid #e2e8f0; vertical-align: top; }
+      th { background: #eff6ff; color: #050e26; font-weight: 700; }
+      .flow-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 14px;
+        color: #0369a1;
+        margin: 14px 0;
+      }
+      ul { padding-left: 20px; margin-top: 8px; }
+      li { margin-bottom: 7px; font-size: 14px; color: #334155; }
+      @media (max-width: 600px) {
+        body { padding: 12px 8px; }
+        .header, .content { padding: 20px 16px; }
+        .header h1 { font-size: 21px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="doc">
+      <div class="header">
+        <span class="badge">Viva Presentation Script &amp; Architecture</span>
+        <h1>PakVista — Travel &amp; Tourism Web Application</h1>
+        <p>Live Website: https://pakvista.byzunash.com &nbsp;|&nbsp; Live API: https://api.byzunash.com/api</p>
+      </div>
+
+      <div class="content">
+        <h2>1. Spoken Introduction for Mam (30 Seconds)</h2>
+        <div class="speech">
+          <p>
+            <strong>"Assalam-o-Alaikum Mam!</strong> Our semester project is <strong>PakVista</strong>, a full-stack
+            <strong>Travel &amp; Tourism web application</strong> designed for exploring and booking curated Northern
+            Pakistan tour packages (such as Hunza, Skardu, Fairy Meadows, Swat, and Neelum Valley).
+          </p>
+          <p style="margin-top: 10px;">
+            We built it using the <strong>MERN Stack</strong> — <strong>React with Vite and Tailwind CSS</strong> on
+            the frontend, <strong>Node.js and Express.js</strong> on the backend following <strong>MVC architecture</strong>,
+            and <strong>MongoDB Atlas</strong> as our cloud database. It is also deployed live on Hostinger with separate
+            frontend and backend subdomains.
+          </p>
+          <p style="margin-top: 10px;">
+            The system includes a responsive public website for travelers and a secure,
+            <strong>Role-Based Admin Dashboard</strong> with 3 staff roles (Super Admin, Tour Manager, and Content
+            Editor) to manage packages, categories, bookings, reviews, blogs, and contact inquiries in real time."
+          </p>
+        </div>
+
+        <h2>2. System Architecture: 3-Tier Client-Server Architecture</h2>
+        <p style="font-size: 14px; color: #334155;">
+          PakVista follows a clean <strong>3-Tier Architecture</strong>, separating the user interface, business logic,
+          and cloud database into three independent layers:
+        </p>
+
+        <div class="flow-box">
+          Tier 1: React Frontend (Browser) &nbsp;⇄&nbsp; Tier 2: Node.js + Express REST API &nbsp;⇄&nbsp; Tier 3: MongoDB Atlas (Cloud DB)
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Layer Name</th>
+                <th>Technology Used</th>
+                <th>Responsibility in PakVista</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1</strong></td>
+                <td>Presentation Layer (Frontend)</td>
+                <td>React 19, Vite 8, Tailwind CSS 4, React Router 7</td>
+                <td>Renders all public pages (Home, Packages, Detail, Blog, Reviews, Contact) and the Admin Dashboard UI. Sends HTTP requests via <code>VITE_API_URL</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2</strong></td>
+                <td>Application Layer (Backend — MVC)</td>
+                <td>Node.js, Express 5, Node <code>crypto</code></td>
+                <td>Handles REST APIs, Role-Based Authentication (salted <code>scrypt</code> + HMAC-SHA256 Bearer tokens), validation, and business logic.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3</strong></td>
+                <td>Data Layer (Database)</td>
+                <td>MongoDB Atlas + Mongoose 9</td>
+                <td>Permanently stores all collections: Packages, Categories, Bookings, Admins, Reviews, Blogs, and Inquiries.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Why 3-Tier Architecture? (Quick Viva Points)</h2>
+        <ul>
+          <li><strong>Security:</strong> The React frontend never connects directly to MongoDB — all requests pass through Express authentication &amp; role middleware.</li>
+          <li><strong>Scalability:</strong> Frontend (<code>pakvista.byzunash.com</code>) and Backend (<code>api.byzunash.com</code>) are deployed independently and can scale separately.</li>
+          <li><strong>Maintainability:</strong> Combining 3-Tier Architecture with Backend <strong>MVC</strong> (Models, Controllers, Routes) keeps code clean and easy for all 5 team members to work on.</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
