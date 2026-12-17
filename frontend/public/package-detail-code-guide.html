@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PackageDetail.jsx — Complete Line-by-Line Code Guide | PakVista</title>
+    <link rel="icon" type="image/jpeg" href="/pakvista-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.7; }
+      h1, h2 { font-family: "Outfit", system-ui, sans-serif; letter-spacing: -0.02em; }
+      .hero { background: linear-gradient(135deg, #050e26 0%, #0b2256 60%, #0369a1 100%); color: #fff; padding: 44px 20px 50px; }
+      .container { max-width: 920px; margin: 0 auto; }
+      .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
+      .hero p { color: #dbeafe; font-size: 15px; max-width: 680px; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; }
+      .btn-primary { background: #38bdf8; color: #050e26; }
+      .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+      main { padding: 28px 20px 72px; display: flex; flex-direction: column; gap: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 26px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+      .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e0f2fe; color: #075985; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+      .card h2 { font-size: 20px; color: #050e26; margin-bottom: 6px; }
+      .sub { font-size: 14px; color: #475569; margin-bottom: 14px; }
+      pre { background: #050e26; color: #e2e8f0; padding: 15px 16px; border-radius: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.65; margin-bottom: 16px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .lines { display: flex; flex-direction: column; gap: 10px; }
+      .line-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 12px; padding: 12px 14px; font-size: 13.8px; color: #334155; }
+      .line-item strong { color: #050e26; display: block; margin-bottom: 2px; font-size: 13.5px; }
+      .say-box { margin-top: 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 15px; font-size: 13.5px; color: #1e3a8a; }
+      .footer { text-align: center; color: #64748b; font-size: 12.5px; padding-top: 8px; }
+      @media (max-width: 640px) {
+        .hero { padding: 32px 16px 38px; }
+        main { padding: 18px 14px 48px; }
+        .card { padding: 18px; border-radius: 16px; }
+        .nav-links { flex-direction: column; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="badge">frontend/src/pages/PackageDetail.jsx</span>
+        <h1>PackageDetail Page — Line-by-Line Guide</h1>
+        <p>Every logical piece of <code>PackageDetail.jsx</code> explained in simple everyday English so you can explain it smoothly to Mam.</p>
+        <div class="nav-links">
+          <a class="btn btn-primary" href="/packages-code-guide.html">← Packages Guide</a>
+          <a class="btn btn-ghost" href="/guides/noor-gr.html">Noor (GR) Master Guide</a>
+          <a class="btn btn-ghost" href="https://pakvista.byzunash.com/packages/hunza-attabad-lake" target="_blank">Live Detail Page ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <span class="pill">Block 1 • URL Lookup &amp; Loading State</span>
+        <h2>1. Reading the Tour ID from URL &amp; Fetching Live Data</h2>
+        <p class="sub">When a user clicks any tour card, the URL becomes <code>/packages/hunza-attabad-lake</code>. This block grabs that ID and loads the tour from MongoDB.</p>
+        <pre><code>const { id } = useParams();
+const [allPackages, setAllPackages] = useState(packagesData);
+const [loadingPkg, setLoadingPkg] = useState(true);
+const pkg = allPackages.find((item) =&gt; item.id === id);
+
+useEffect(() =&gt; {
+  setLoadingPkg(true);
+  fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/packages`)
+    .then((res) =&gt; (res.ok ? res.json() : null))
+    .then((data) =&gt; { if (Array.isArray(data) &amp;&amp; data.length &gt; 0) setAllPackages(data); })
+    .finally(() =&gt; setLoadingPkg(false));
+}, [id]);</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>useParams()</code>:</strong> Extracts the dynamic tour name (<code>id</code>) from the browser URL.</div>
+          <div class="line-item"><strong><code>allPackages.find(...)</code>:</strong> Searches the tour list and picks out the single tour whose <code>id</code> matches the URL.</div>
+          <div class="line-item"><strong><code>loadingPkg</code>:</strong> Starts as <code>true</code> while waiting for MongoDB, then turns <code>false</code> in <code>.finally()</code> so newly added packages show a clean spinner instead of a 404 flash.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="pill">Block 2 • Auto Photo Slider</span>
+        <h2>2. Auto-Playing Gallery Slider (with Hover Pause)</h2>
+        <p class="sub">Cycles through all uploaded gallery photos every 4.5 seconds and pauses if the user hovers over the photo.</p>
+        <pre><code>const gallery = pkg?.gallery || [];
+
+useEffect(() =&gt; {
+  if (!gallery.length || paused) return;
+  const timer = setInterval(() =&gt; {
+    setSlideIndex((prev) =&gt; (prev + 1) % gallery.length);
+  }, 4500);
+  return () =&gt; clearInterval(timer);
+}, [gallery.length, paused]);</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>pkg?.gallery || []</code>:</strong> Safely grabs the tour's photos array (or an empty list if none).</div>
+          <div class="line-item"><strong><code>(prev + 1) % gallery.length</code>:</strong> Moves to the next photo, and wraps back to photo <code>0</code> after the last photo.</div>
+          <div class="line-item"><strong><code>clearInterval(timer)</code>:</strong> Stops the timer automatically when the user leaves the page.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="pill">Block 3 • Bullet Points &amp; Related Tours</span>
+        <h2>3. Daily Routine Bullet Points &amp; Related Packages</h2>
+        <p class="sub">Splits multi-line itinerary text into clean points and recommends 3 other tours at the bottom.</p>
+        <pre><code>const relatedPackages = allPackages.filter((item) =&gt; item.id !== pkg.id).slice(0, 3);
+
+{(step.description || "").split("\n").map((line, i) =&gt; (
+  &lt;p key={i}&gt;{line}&lt;/p&gt;
+))}</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>.filter(item =&gt; item.id !== pkg.id).slice(0, 3)</code>:</strong> Excludes the current tour and takes the next 3 tours as "Related Packages".</div>
+          <div class="line-item"><strong><code>.split("\n").map(...)</code>:</strong> Breaks the Admin's daily routine text at every new line and renders each bullet point cleanly.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="pill">Block 4 • Live Booking Form</span>
+        <h2>4. Live Price Calculation &amp; Submitting Booking to MongoDB</h2>
+        <p class="sub">Calculates total PKR price automatically and sends the traveler's reservation straight to our backend API.</p>
+        <pre><code>const totalAmount = pkg.price * guests;
+
+const handleBooking = async (e) =&gt; {
+  e.preventDefault();
+  await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/bookings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...bookingForm,
+      packageId: pkg.id,
+      packageName: pkg.title,
+      guests,
+      pricePerPerson: pkg.price,
+      amount: totalAmount,
+    }),
+  });
+  setBooked(true);
+  showToast({ title: "Booking Confirmed!", type: "success" });
+};</code></pre>
+        <div class="lines">
+          <div class="line-item"><strong><code>e.preventDefault()</code>:</strong> Stops the browser from reloading the page when the form is submitted.</div>
+          <div class="line-item"><strong><code>method: "POST"</code>:</strong> Sends the traveler's details + calculated <code>totalAmount</code> as JSON to <code>/api/bookings</code> in MongoDB Atlas.</div>
+          <div class="line-item"><strong><code>setBooked(true)</code> &amp; <code>showToast(...)</code>:</strong> Immediately shows a confirmation message and triggers a notification in the Admin Dashboard!</div>
+        </div>
+        <div class="say-box"><strong>1-Line Viva Summary:</strong> "<code>PackageDetail.jsx</code> reads the tour ID via <code>useParams()</code>, loads live MongoDB data with a loading state, runs an auto-playing photo slider, renders bullet-point itineraries, and submits bookings via <code>POST /api/bookings</code>."</div>
+      </section>
+
+      <p class="footer">PakVista — Travel &amp; Tourism • PackageDetail.jsx Code Guide</p>
+    </main>
+  </body>
+</html>
